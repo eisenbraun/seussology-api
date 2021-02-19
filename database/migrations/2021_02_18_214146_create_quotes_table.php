@@ -18,7 +18,6 @@ class CreateQuotesTable extends Migration
             $table->id();
             $table->text('text');
             $table->foreignId('book_id');
-            $table->timestamps();
 
             $table->foreign('book_id')->references('id')->on('books');
         });

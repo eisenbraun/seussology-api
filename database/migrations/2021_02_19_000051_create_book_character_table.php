@@ -18,7 +18,6 @@ class CreateBookCharacterTable extends Migration
             $table->id();
             $table->foreignId('book_id');
             $table->foreignId('character_id');
-            $table->timestamps();
 
             $table->foreign('book_id')->references('id')->on('books');
             $table->foreign('character_id')->references('id')->on('characters');
