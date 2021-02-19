@@ -438,8 +438,8 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 7,
-                'name' => "Little Lola Lopp", 
-                'description' => "Little Lola Lopp has a name that begins with 'L'"
+                'name' => "Lola Lopp", 
+                'description' => "Lola Lopp has a name that begins with 'L'"
             ],
             [
                 'id' => 8,
@@ -569,7 +569,7 @@ class DatabaseSeeder extends Seeder
                 'book_id' => 2 
             ],
             [
-                'text' => "If he wants to have a bit of fun… sure!… let him have it!", 
+                'text' => "If he wants to have a bit of fun... sure!... let him have it!", 
                 'book_id' => 3 
             ],
             [
