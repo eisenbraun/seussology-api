@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\CharacterController;
+use App\Http\Controllers\QuoteController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -23,3 +25,10 @@ Route::get('/books', [BookController::class, 'index']);
 Route::get('/books/{id}', [BookController::class, 'show']);
 Route::get('/books/{id}/characters', [BookController::class, 'characters']);
 Route::get('/books/{id}/quotes', [BookController::class, 'quotes']);
+
+Route::get('/characters', [CharacterController::class, 'index']);
+Route::get('/characters/{id}', [CharacterController::class, 'show']);
+Route::get('/characters/{id}/books', [CharacterController::class, 'books']);
+
+Route::get('/quotes', [QuoteController::class, 'index']);
+Route::get('/quotes/{id}', [QuoteController::class, 'show']);
