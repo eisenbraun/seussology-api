@@ -7,8 +7,18 @@ use App\Models\Book;
 class BookController extends Controller
 {
     public function index () {
-        $books = Book::all();
+        return response()->json(Book::all(), 200);
+    }
 
-        return $books;
+    public function show ($id) {
+        return response()->json(Book::find($id), 200);
+    }
+
+    public function characters ($id) {
+        return response()->json(Book::find($id)->characters, 200);
+    }
+
+    public function quotes ($id) {
+        return response()->json(Book::find($id)->quotes, 200);
     }
 }
