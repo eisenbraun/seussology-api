@@ -829,7 +829,7 @@ class DatabaseSeeder extends Seeder
                 'book_id' => 38 
             ],
             [
-                'text' => "I say, ‘HOORAY for the shapes we're in!'", 
+                'text' => "I say, 'HOORAY for the shapes we're in!'", 
                 'book_id' => 39 
             ],
             [
