@@ -28,6 +28,13 @@
           <li>GET <a href="/api/quotes">/api/quotes</a></li>
           <li>GET <a href="/api/quotes/1">/api/quotes/1</a></li>
         </ul>
+
+        <footer class="mt-5">
+          <p>
+          <small>API by <a href="https://michaeleisenbraun.com/" target="_blank">Michael Eisenbraun</a><br>
+          This site is not endorsed by or affiliated with Penguin Random House.</small>
+          </p>
+        </footer>
       </div>
     </div>
   </main>
