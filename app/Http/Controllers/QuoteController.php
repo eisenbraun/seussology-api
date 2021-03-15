@@ -14,4 +14,11 @@ class QuoteController extends Controller
     public function show ($id) {
         return response()->json(Quote::find($id), 200);
     }
+
+    public function random ($limit) {
+        $quotes = Quote::all()->toArray();
+        shuffle($quotes);
+
+        return response()->json(array_slice($quotes, 0, $limit), 200);
+    }
 }

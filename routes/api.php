@@ -32,3 +32,4 @@ Route::get('/characters/{id}/books', [CharacterController::class, 'books']);
 
 Route::get('/quotes', [QuoteController::class, 'index']);
 Route::get('/quotes/{id}', [QuoteController::class, 'show']);
+Route::get('/quotes/random/{limit}', [QuoteController::class, 'random']);

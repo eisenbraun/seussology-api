@@ -27,6 +27,7 @@
           <li>GET <a href="/api/characters/1/books">/api/characters/1/books</a></li>
           <li>GET <a href="/api/quotes">/api/quotes</a></li>
           <li>GET <a href="/api/quotes/1">/api/quotes/1</a></li>
+          <li>GET <a href="/api/quotes/random/10">/api/quotes/random/10</a></li>
         </ul>
 
         <footer class="mt-5">
