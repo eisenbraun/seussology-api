@@ -7,7 +7,7 @@ use App\Models\Book;
 class BookController extends Controller
 {
     public function index () {
-        return response()->json(Book::all(), 200);
+        return response()->json(Book::all('id', 'title', 'image'), 200);
     }
 
     public function show ($id) {
