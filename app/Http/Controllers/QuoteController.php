@@ -16,7 +16,7 @@ class QuoteController extends Controller
     }
 
     public function random ($limit) {
-        $quotes = Quote::all()->toArray();
+        $quotes = Quote::join('books', 'books.id', '=', 'quotes.book_id')->select('quotes.*', 'books.title')->get()->toArray();
         shuffle($quotes);
 
         return response()->json(array_slice($quotes, 0, $limit), 200);
