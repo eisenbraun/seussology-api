@@ -20,7 +20,7 @@ class CreateBooksTable extends Migration
             $table->string('title_sort');
             $table->year('year_published');
             $table->text('description');
-            $table->string('image');
+            $table->string('image')->nullable();
         });
     }
 

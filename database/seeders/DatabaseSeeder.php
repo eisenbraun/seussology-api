@@ -199,7 +199,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Zax", 
                 'year_published' => 1961, 
                 'description' => "A North-going Zax and a South-going Zax meet face to face in the Prairie of Prax. They refuse to move out of the way for one another and end up staying there.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 24, 
@@ -207,7 +207,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Too Many Daves", 
                 'year_published' => 1961, 
                 'description' => "A mother, Mrs. McCave, who named all 23 of her sons Dave and has trouble telling them apart.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 25, 
@@ -215,7 +215,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "What Was I Scared Of?", 
                 'year_published' => 1961, 
                 'description' => "The tale of a character who repeatedly meets up with an empty pair of pale-green pants and has to learn to accept them.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 26, 
@@ -279,7 +279,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "King Looie Katz", 
                 'year_published' => 1969, 
                 'description' => "King Looie boasts about his royal tail and insists it be carried around. Soon, all cats in the kingdom are carrying tails!", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 34, 
@@ -287,7 +287,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Glunk That Got Thunk", 
                 'year_published' => 1969, 
                 'description' => "An imaginative young cat thinks up a huge creature called a Glunk. She tries to \'un-thunk\' the Glunk, but learns it will take teamwork to rid themselves of him!", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 35, 
@@ -399,7 +399,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Daisy-Head Mayzie", 
                 'year_published' => 1995, 
                 'description' => "The book is about a schoolgirl named Mayzie who one day suddenly sprouts a bright yellow daisy from her head. This makes her famous and she starts to miss her normal life.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 49, 
@@ -407,7 +407,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Bippolo Seed", 
                 'year_published' => 2011, 
                 'description' => "A duck finds a rare seed that can grant wishes, but a cat tells him to wish for more than he needs.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 50, 
@@ -415,7 +415,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Rabbit, the Bear, and the Zinniga-Zanniga", 
                 'year_published' => 2011, 
                 'description' => "A rabbit escapes being eaten by convincing the bear that he has a rare but serious disorder.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 51, 
@@ -423,7 +423,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Gustav, the Goldfish", 
                 'year_published' => 2011, 
                 'description' => "A boy overfeeds a goldfish, causing it to grow until it fills a cellar.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 52, 
@@ -431,7 +431,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Tadd and Todd", 
                 'year_published' => 2011, 
                 'description' => "Two identical twins don\'t like being the same, so they try to be different by enhancing their looks but fail.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 53, 
@@ -439,7 +439,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Steak for Supper", 
                 'year_published' => 2011, 
                 'description' => "A boy brags about his steak dinner, causing strange beasts to follow him home.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 54, 
@@ -447,7 +447,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Strange Shirt Spot", 
                 'year_published' => 2011, 
                 'description' => "A boy gets dirt on himself, to his mother\'s dismay, so he tries to get it off but fails.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 55, 
@@ -455,7 +455,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Great Henry McBride", 
                 'year_published' => 2011, 
                 'description' => "A boy dreams of having five jobs, all at once.", 
-                'image' => "" 
+                'image' => NULL 
             ]
         ]);
 
@@ -574,7 +574,7 @@ class DatabaseSeeder extends Seeder
 
             // [
             //     'id' => 3,
-            //     'name' => "", 
+            //     'name' => NULL, 
             //     'description' => ""
             // ],
         ]);
