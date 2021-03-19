@@ -87,7 +87,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Big Brag", 
                 'year_published' => 1950, 
                 'description' => "A rabbit and a bear, both boast that they are the \"best of the beasts\", because of the range of their hearing and smelling abilities, respectively.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 10, 
@@ -95,7 +95,7 @@ class DatabaseSeeder extends Seeder
                 'title_sort' => "Gertrude McFuzz", 
                 'year_published' => 1950, 
                 'description' => "The \"girl-bird\" Gertrude McFuzz, has a small, plain tail and envies Lolla-Lee-Lou, who has two tail feathers.", 
-                'image' => "" 
+                'image' => NULL 
             ],
             [
                 'id' => 11, 
