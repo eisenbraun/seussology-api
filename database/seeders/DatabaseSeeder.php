@@ -35,8 +35,8 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 3, 
-                'title' => "The King\'s Stilts", 
-                'title_sort' => "King\'s Stilts", 
+                'title' => "The King's Stilts", 
+                'title_sort' => "King's Stilts", 
                 'year_published' => 1939, 
                 'description' => "The story of King Bertram of Binn, who dedicates himself to safeguarding his kingdom, which has a precarious existence. It is surrounded by water, which is held back from flooding the land by a ring of dike trees, which are in turn subject to attack from flocks of nizzards. To protect the kingdom, a legion of Patrol Cats is organized to keep the nizzards at bay, and King Bertram sees to their care personally.", 
                 'image' => "http://seussology.info/images/book-covers/36.jpg" 
@@ -51,8 +51,8 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 5, 
-                'title' => "McElligot\'s Pool", 
-                'title_sort' => "McElligot\'s Pool", 
+                'title' => "McElligot's Pool", 
+                'title_sort' => "McElligot's Pool", 
                 'year_published' => 1947, 
                 'description' => "A Caldecott Honor Book. A boy named Marco is ridiculed for fishing in a small, polluted pool, and tries to justify himself by imagining the fish he might catch.", 
                 'image' => "http://seussology.info/images/book-covers/21.jpg" 
@@ -134,7 +134,7 @@ class DatabaseSeeder extends Seeder
                 'title' => "If I Ran the Circus", 
                 'title_sort' => "If I Ran the Circus", 
                 'year_published' => 1956, 
-                'description' => "Behind Mr. Sneelock\'s ramshackle store, there\'s an empty lot. Little Morris McGurk is convinced that if he could just clear out the rusty cans, the dead tree, and the old cars, nothing would prevent him from using the lot for the amazing, world-beating, Circus McGurkus.", 
+                'description' => "Behind Mr. Sneelock's ramshackle store, there's an empty lot. Little Morris McGurk is convinced that if he could just clear out the rusty cans, the dead tree, and the old cars, nothing would prevent him from using the lot for the amazing, world-beating, Circus McGurkus.", 
                 'image' => "http://seussology.info/images/book-covers/18.jpg" 
             ],
             [
@@ -219,7 +219,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 26, 
-                'title' => "Dr. Seuss\'s Sleep Book", 
+                'title' => "Dr. Seuss's Sleep Book", 
                 'title_sort' => "Sleep Book", 
                 'year_published' => 1962, 
                 'description' => "A small bug yawn spreads contagiously and though various creatures, including the Foona Lagoona Baboona, the Collapsable Frink, the Chippendale Mupp, The Offt, and the Krandles.", 
@@ -227,10 +227,10 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 27, 
-                'title' => "Dr. Seuss\'s ABC", 
+                'title' => "Dr. Seuss's ABC", 
                 'title_sort' => "ABC", 
                 'year_published' => 1963, 
-                'description' => "An alphabet book which features many strange creatures from the Aunt Annie\'s Alligator to the Zizzer-Zazzer-Zuzz.", 
+                'description' => "An alphabet book which features many strange creatures from the Aunt Annie's Alligator to the Zizzer-Zazzer-Zuzz.", 
                 'image' => "http://seussology.info/images/book-covers/4.jpg" 
             ],
             [
@@ -246,7 +246,7 @@ class DatabaseSeeder extends Seeder
                 'title' => "Fox in Socks", 
                 'title_sort' => "Fox in Socks", 
                 'year_published' => 1965, 
-                'description' => "Mr. Fox challenges Mr. Knox with rhyming tongue-twisters, which begins to get on Knox\'s nerves.", 
+                'description' => "Mr. Fox challenges Mr. Knox with rhyming tongue-twisters, which begins to get on Knox's nerves.", 
                 'image' => "http://seussology.info/images/book-covers/6.jpg" 
             ],
             [
@@ -286,15 +286,15 @@ class DatabaseSeeder extends Seeder
                 'title' => "The Glunk That Got Thunk", 
                 'title_sort' => "Glunk That Got Thunk", 
                 'year_published' => 1969, 
-                'description' => "An imaginative young cat thinks up a huge creature called a Glunk. She tries to \'un-thunk\' the Glunk, but learns it will take teamwork to rid themselves of him!", 
+                'description' => "An imaginative young cat thinks up a huge creature called a Glunk. She tries to 'un-thunk' the Glunk, but learns it will take teamwork to rid themselves of him!", 
                 'image' => NULL 
             ],
             [
                 'id' => 35, 
-                'title' => "Mr. Brown Can Moo! Can You?: Dr. Seuss\'s Book of Wonderful Noises!", 
-                'title_sort' => "Mr. Brown Can Moo! Can You?: Dr. Seuss\'s Book of Wonderful Noises!", 
+                'title' => "Mr. Brown Can Moo! Can You?: Dr. Seuss's Book of Wonderful Noises!", 
+                'title_sort' => "Mr. Brown Can Moo! Can You?: Dr. Seuss's Book of Wonderful Noises!", 
                 'year_published' => 1970, 
-                'description' => "The book shows the sounds \"Mr. Brown\" can make, such as a cow\'s \"moo\", a frying pan\'s \"sizzle\", and a hippo\'s \"grum\".", 
+                'description' => "The book shows the sounds \"Mr. Brown\" can make, such as a cow's \"moo\", a frying pan's \"sizzle\", and a hippo's \"grum\".", 
                 'image' => "http://seussology.info/images/book-covers/22.jpg" 
             ],
             [
@@ -318,7 +318,7 @@ class DatabaseSeeder extends Seeder
                 'title' => "Did I Ever Tell You How Lucky You Are?", 
                 'title_sort' => "Did I Ever Tell You How Lucky You Are?", 
                 'year_published' => 1973, 
-                'description' => "Discusses an amusing litany of terrible predicaments which could befall a person, with the repeated admonishment that \"you\'re really quite lucky\".", 
+                'description' => "Discusses an amusing litany of terrible predicaments which could befall a person, with the repeated admonishment that \"you're really quite lucky\".", 
                 'image' => "http://seussology.info/images/book-covers/3.jpg" 
             ],
             [
@@ -331,8 +331,8 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 40, 
-                'title' => "There\'s a Wocket in My Pocket!", 
-                'title_sort' => "There\'s a Wocket in My Pocket!", 
+                'title' => "There's a Wocket in My Pocket!", 
+                'title_sort' => "There's a Wocket in My Pocket!", 
                 'year_published' => 1974, 
                 'description' => "A little boy talks about what strange creatures live in his house, such as the Yeps on the steps, the Nooth Grush on his toothbrush, the Yottle in the bottle and the Jertain in the curtain.", 
                 'image' => "http://seussology.info/images/book-covers/41.jpg" 
@@ -342,7 +342,7 @@ class DatabaseSeeder extends Seeder
                 'title' => "Oh, the Thinks You Can Think!", 
                 'title_sort' => "Oh, the Thinks You Can Think!", 
                 'year_published' => 1975, 
-                'description' => "About the many amazing \'thinks\' one can think and the endless possibilities and dreams that imagination can create.", 
+                'description' => "About the many amazing 'thinks' one can think and the endless possibilities and dreams that imagination can create.", 
                 'image' => "http://seussology.info/images/book-covers/25.jpg" 
             ],
             [
@@ -379,16 +379,16 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'id' => 46, 
-                'title' => "You\'re Only Old Once!", 
-                'title_sort' => "You\'re Only Old Once!", 
+                'title' => "You're Only Old Once!", 
+                'title_sort' => "You're Only Old Once!", 
                 'year_published' => 1986, 
                 'description' => "An old man journeys through a clinic and sees its inefficiency.", 
                 'image' => "http://seussology.info/images/book-covers/44.jpg" 
             ],
             [
                 'id' => 47, 
-                'title' => "Oh, the Places You\'ll Go!", 
-                'title_sort' => "Oh, the Places You\'ll Go!", 
+                'title' => "Oh, the Places You'll Go!", 
+                'title_sort' => "Oh, the Places You'll Go!", 
                 'year_published' => 1990, 
                 'description' => "The book concerns the journey of life and its challenges.", 
                 'image' => "http://seussology.info/images/book-covers/24.jpg" 
@@ -430,7 +430,7 @@ class DatabaseSeeder extends Seeder
                 'title' => "Tadd and Todd", 
                 'title_sort' => "Tadd and Todd", 
                 'year_published' => 2011, 
-                'description' => "Two identical twins don\'t like being the same, so they try to be different by enhancing their looks but fail.", 
+                'description' => "Two identical twins don't like being the same, so they try to be different by enhancing their looks but fail.", 
                 'image' => NULL 
             ],
             [
@@ -446,7 +446,7 @@ class DatabaseSeeder extends Seeder
                 'title' => "The Strange Shirt Spot", 
                 'title_sort' => "Strange Shirt Spot", 
                 'year_published' => 2011, 
-                'description' => "A boy gets dirt on himself, to his mother\'s dismay, so he tries to get it off but fails.", 
+                'description' => "A boy gets dirt on himself, to his mother's dismay, so he tries to get it off but fails.", 
                 'image' => NULL 
             ],
             [
