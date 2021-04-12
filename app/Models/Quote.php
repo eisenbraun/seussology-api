@@ -10,4 +10,8 @@ class Quote extends Model
     use HasFactory;
 
     protected $hidden = ['book_id'];
+    
+    public function book () {
+        return $this->belongsTo(Book::class);
+    }
 }

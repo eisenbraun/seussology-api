@@ -7,18 +7,53 @@ use App\Models\Quote;
 
 class QuoteController extends Controller
 {
-    public function index () {
-        return response()->json(Quote::all(), 200);
+    private function filter ($request) {
+        $inputs = $request->all();
+        $filter = [];
+
+        foreach ($inputs as $key => $value) {
+            array_push($filter, [$key, 'like', "%{$value}%"]);
+        }
+
+        return $filter;
+    }
+
+    private function merge ($quote) {
+        $book = $quote->book;
+        return [
+            "id" => $quote->id,
+            "text" => $quote->text,
+            "book" => [
+                "id" => $book->id,
+                "title" => $book->title
+            ]
+        ];
+    }
+
+    public function index (Request $request) {
+        if ($request->isMethod('get')) {
+            $quotes = Quote::where($this->filter($request))->get()->map(function ($quote) {
+                return $this->merge($quote);
+            });
+            
+            return response()->json($quotes, 200);
+        } else {
+            $quotes = cache()->rememberForever('quotes', fn () => Quote::all()->map(function ($quote) {
+                    return $this->merge($quote);
+            }));
+            return response()->json($quotes, 200);
+        }
     }
 
     public function show ($id) {
-        return response()->json(Quote::find($id), 200);
+        return response()->json($this->merge(Quote::find($id)), 200);
     }
 
     public function random ($limit) {
-        $quotes = Quote::join('books', 'books.id', '=', 'quotes.book_id')->select('quotes.*', 'books.title')->get()->toArray();
-        shuffle($quotes);
-
-        return response()->json(array_slice($quotes, 0, $limit), 200);
+        $quotes = Quote::all()->shuffle()->slice(0, $limit)->map(function ($quote) {
+            return $this->merge($quote);
+        });
+        
+        return response()->json($quotes, 200);
     }
 }
