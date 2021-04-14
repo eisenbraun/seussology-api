@@ -7,17 +7,6 @@ use App\Models\Quote;
 
 class QuoteController extends Controller
 {
-    private function filter ($request) {
-        $inputs = $request->all();
-        $filter = [];
-
-        foreach ($inputs as $key => $value) {
-            array_push($filter, [$key, 'like', "%{$value}%"]);
-        }
-
-        return $filter;
-    }
-
     private function merge ($quote) {
         $book = $quote->book;
         return [
@@ -31,29 +20,32 @@ class QuoteController extends Controller
     }
 
     public function index (Request $request) {
-        if ($request->isMethod('get')) {
-            $quotes = Quote::where($this->filter($request))->get()->map(function ($quote) {
-                return $this->merge($quote);
-            });
-            
-            return response()->json($quotes, 200);
-        } else {
-            $quotes = cache()->rememberForever('quotes', fn () => Quote::all()->map(function ($quote) {
-                    return $this->merge($quote);
-            }));
-            return response()->json($quotes, 200);
-        }
+        $quotes = cache()->rememberForever('quotes', fn () => Quote::all()->map(fn ($quote) => $this->merge($quote)));
+
+        if ($request->has('text')) {
+            $inputs = $request->all();
+            $quotes = $quotes->filter(function ($quote) use ($inputs) {
+                foreach ($inputs as $key => $value) {
+                    return strpos(strtolower($quote[$key]), strtolower($value));
+                }
+            })->all();
+        } 
+
+        return response()->json($quotes, 200);
     }
 
     public function show ($id) {
-        return response()->json($this->merge(Quote::find($id)), 200);
+        $quote = cache()->rememberForever("quotes.{$id}", fn () => $this->merge(Quote::findOfFail($id)));
+        return response()->json($quote, 200);
     }
 
     public function random ($limit) {
-        $quotes = Quote::all()->shuffle()->slice(0, $limit)->map(function ($quote) {
-            return $this->merge($quote);
-        });
-        
+        $quotes = cache()->rememberForever('quotes', fn () => Quote::all()->map(fn ($quote) => $this->merge($quote)))->shuffle()->slice(0, $limit);        
         return response()->json($quotes, 200);
+    }
+
+    public function qotd () {
+        $quote = cache()->remember('qotd', now()->endOfDay(), fn () => Quote::all()->map(fn ($quote) => $this->merge($quote))->shuffle()->slice(0, 1));
+        return response()->json($quote, 200);
     }
 }

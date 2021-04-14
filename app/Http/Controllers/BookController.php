@@ -6,21 +6,6 @@ use Illuminate\Http\Request;
 use App\Models\Book;
 class BookController extends Controller
 {
-    private $columns = ['title', 'title_sort', 'year_published', 'description', 'image'];
-
-    private function filter ($request) {
-        $inputs = $request->all();
-        $filter = [];
-
-        foreach ($inputs as $key => $value) {
-            if (in_array($key, $this->columns)) {
-                array_push($filter, [$key, 'like', "%{$value}%"]);
-            }
-        }
-
-        return $filter;
-    }
-
     private function sort ($collection, $request) {
         $sort = $request->input('sort');
         
@@ -37,10 +22,19 @@ class BookController extends Controller
     }
 
     public function index (Request $request) {
-        if ($request->isMethod('get')) {
-            $books = Book::where($this->filter($request))->whereNotNull('image')->get();
-        } else {
-            $books = cache()->rememberForever("books", fn() => Book::whereNotNull('image')->get());
+        $books = cache()->rememberForever("books", fn () => Book::whereNotNull('image')->get());
+
+        if ($request->hasAny(['title', 'title_sort', 'year_published', 'description', 'image'])) {
+            $inputs = $request->all();
+            $books = $books->filter(function ($book) use ($inputs) {
+                $pass = false;
+                foreach ($inputs as $key => $value) {
+                  if (strpos(strtolower($book[$key]), strtolower($value)) !== false) {
+                      $pass = true;
+                  }
+                }
+                return $pass;
+            });
         }
 
         if ($request->input('sort')) {
