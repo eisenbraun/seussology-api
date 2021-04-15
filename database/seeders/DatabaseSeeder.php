@@ -471,6 +471,10 @@ class DatabaseSeeder extends Seeder
                 'name' => "Sergeant Mulvaney", 
                 'description' => "Sergeant Mulvaney leads the great parade down Mulberry Street."
             ],
+
+
+
+            
             [
                 'id' => 3,
                 'name' => "Aunt Annie", 
@@ -554,7 +558,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 19,
                 'name' => "Bartholomew Cubbins", 
-                'description' => "Bartholomew Cubbins lives in the Kingdom of Didd and serves as a page boy for the King."
+                'description' => "Bartholomew Cubbins lived in the Kingdom of Didd and was the center of two very unusual events. During the day of the five hundred hats, King Derwin ordered the Captain of the King's Own Guards to arrest Bartholomew for failing to remove his hat. Bartholomew later sold his five hundredth hat to the King for 500 pieces of gold. During the day the Oobleck fell, Bartholomew, while serving as King Derwin's page boy, saved the Kingdom of Didd by helping the King see the error of his ways."
             ],
             [
                 'id' => 20,
@@ -564,13 +568,39 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 21,
                 'name' => "King Derwin's Magicians", 
-                'description' => "King Derwin's Magicians are black-gowned mysterious men who chant and practice art of black magic."
+                'description' => "King Derwin's Magicians are black-gowned mysterious men who chant and practice the art of black magic."
             ],
             [
                 'id' => 22,
                 'name' => "King Derwin's Royal Bell Ringer", 
-                'description' => "King Derwin's Royal Bell Ringer rings the great bell to for all the citizen's of the Kingdom of Didd to hear."
+                'description' => "King Derwin's Royal Bell Ringer rings the great bell to for all the citizens of the Kingdom of Didd to hear."
             ],
+            [
+                'id' => 23,
+                'name' => "King Derwin's Royal Trumpeter", 
+                'description' => "King Derwin's Royal Trumpeter lives in a high tower of King Derwin's castle and blows his trumpet to warn the citizens of the Kingdom of Didd of danger. During the day the Oobleck fell, he attempted to blow the alarm. \"But all the royal trumpeter blew was a 'GLUGG!'\". A piece of Oobleck had flown inside his horn. After trying to blow and shake it out, he attempted to pull it out and became stuck to his horn."
+            ],
+            [
+                'id' => 24,
+                'name' => "King Derwin's Captain of the Guards", 
+                'description' => "King Derwin's Captain of the Guards has a sworn duty to protect King Derwin. During the day the Oobleck fell, he ignored Bartholomew's warnings and attempted to eat some. \"[H]is mouth was glued tight shut with Oobleck. He tried to speak but no words came out.\""
+            ],
+            [
+                'id' => 25,
+                'name' => "King Derwin's Royal Cook", 
+                'description' => "King Derwin's Royal Cook works in the royal kitchen to prepare food for the King. During the day the Oobleck fell, he became trapped in the kitchen and \"stuck to three stew pots, a tea cup and a cat!\""
+            ],
+            [
+                'id' => 26,
+                'name' => "King Derwin's Royal Laundress", 
+                'description' => "King Derwin's Royal Laundress cleans the clothes for all who live in the castle. During the day the Oobleck fell, \"[she] rushed outside to save her laundry\" and became \" stuck tight to the clothesline, between two woolen stockings and the King's best Sunday blouse!\""
+            ],
+            [
+                'id' => 27,
+                'name' => "King Derwin's Royal Fiddlers", 
+                'description' => "King Derwin's Royal Fiddlers play relaxing music for the King. During the day the Oobleck fell, \"they [became] stuck to their royal fiddles!\""
+            ],
+
 
             // [
             //     'id' => 3,
@@ -599,10 +629,16 @@ class DatabaseSeeder extends Seeder
             ['book_id' => 27, 'character_id' => 16],
             ['book_id' => 27, 'character_id' => 17],
             ['book_id' => 27, 'character_id' => 18],
+            ['book_id' => 2, 'character_id' => 19],
             ['book_id' => 7, 'character_id' => 19],
             ['book_id' => 7, 'character_id' => 20],
             ['book_id' => 7, 'character_id' => 21],
-            ['book_id' => 7, 'character_id' => 22]
+            ['book_id' => 7, 'character_id' => 22],
+            ['book_id' => 7, 'character_id' => 23],
+            ['book_id' => 7, 'character_id' => 24],
+            ['book_id' => 7, 'character_id' => 25],
+            ['book_id' => 7, 'character_id' => 26],
+            ['book_id' => 7, 'character_id' => 27],
         ]);
 
         // Populate quotes table
