@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Book extends Model
 {
     use HasFactory;
-    // protected $hidden = ['pivot'];
+    protected $hidden = ['pivot'];
 
     public function characters () {
         return $this->belongsToMany(Character::class);
