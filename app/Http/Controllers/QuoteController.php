@@ -35,12 +35,12 @@ class QuoteController extends Controller
     }
 
     public function show ($id) {
-        $quote = cache()->rememberForever("quotes.{$id}", fn () => $this->merge(Quote::findOfFail($id)));
+        $quote = cache()->rememberForever("quotes.{$id}", fn() => $this->merge(Quote::findOrFail($id)));
         return response()->json($quote, 200);
     }
 
     public function random ($limit) {
-        $quotes = cache()->rememberForever('quotes', fn () => Quote::all()->map(fn ($quote) => $this->merge($quote)))->shuffle()->slice(0, $limit);        
+        $quotes = cache()->rememberForever('quotes', fn() => Quote::all()->map(fn ($quote) => $this->merge($quote)))->shuffle()->slice(0, $limit);        
         return response()->json($quotes, 200);
     }
 
