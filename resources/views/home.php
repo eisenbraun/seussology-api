@@ -30,7 +30,7 @@
       <div class="col-8 mt-5">
         <h1 class="display-3 d-flex align-items-start">Seussology API <span class="badge bg-success ms-1" style="font-size: 1rem;">Alpha</span></h1>
         <p>The Seussology API is a RESTful web service to obtain information about books written by Theodore Geisel, better known as Dr. Seuss.</p>
-        <p>This API is currently in alpha. Functionality and data is still being added.</p> 
+        <p>This API is currently in alpha. Functionality and data is still being added.</p>
 
         <h2 class="display-4">Routes</h2>
         <p>At this time, only GET methods are supported.</p>
@@ -50,7 +50,7 @@
         <h2 class="display-4">Usage</h2>
         <p>Retrieve all the books using fetch</p>
 <pre><code class="javascript">
-fetch('https://seussology.info/api/books')
+fetch('https://seussology-api.herokuapp.com/api/books')
   .then(response => response.json())
   .then(json => console.log(json))
 
@@ -59,12 +59,12 @@ fetch('https://seussology.info/api/books')
 
         <p>Retrieve a book by the book's ID using fetch</p>
 <pre><code class="javascript">
-fetch('https://seussology.info/api/books/1')
+fetch('https://seussology-api.herokuapp.com/api/books/1')
   .then(response => response.json())
   .then(json => console.log(json))
 
 </code>
-</pre>        
+</pre>
 
         <footer class="mt-5">
           <p>
