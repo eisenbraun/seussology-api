@@ -50,7 +50,7 @@
         <h2 class="display-4">Usage</h2>
         <p>Retrieve all the books using fetch</p>
 <pre><code class="javascript">
-fetch('https://seussology-api.herokuapp.com/api/books')
+fetch('https://seussology.info/api/books')
   .then(response => response.json())
   .then(json => console.log(json))
 
@@ -59,7 +59,7 @@ fetch('https://seussology-api.herokuapp.com/api/books')
 
         <p>Retrieve a book by the book's ID using fetch</p>
 <pre><code class="javascript">
-fetch('https://seussology-api.herokuapp.com/api/books/1')
+fetch('https://seussology.info/api/books/1')
   .then(response => response.json())
   .then(json => console.log(json))
 
