@@ -2,16 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Quote extends Model
 {
-    use HasFactory;
+    public $timestamps = false;
+
+    protected $fillable = ['text', 'book_id'];
 
     protected $hidden = ['book_id'];
-    
-    public function book () {
+
+    public function book(): BelongsTo
+    {
         return $this->belongsTo(Book::class);
     }
 }

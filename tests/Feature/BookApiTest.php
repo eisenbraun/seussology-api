@@ -1,0 +1,93 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Book;
+
+class BookApiTest extends ApiTestCase
+{
+    public function test_index_lists_only_books_with_covers(): void
+    {
+        $response = $this->getOk('books');
+
+        $expected = Book::whereNotNull('book_cover')->count();
+        $response->assertJsonCount($expected, 'data')
+            ->assertJsonStructure(['data' => [['id', 'title', 'title_sort', 'year_published', 'description', 'book_cover']]]);
+
+        $this->assertStringStartsWith('https://', $response->json('data.0.book_cover'));
+        $this->assertLessThan(Book::count(), $expected);
+    }
+
+    public function test_index_filters_case_insensitively(): void
+    {
+        $titles = collect($this->getOk('books?title=HORTON')->json('data'))->pluck('title');
+
+        $this->assertNotEmpty($titles);
+        $titles->each(fn (string $title) => $this->assertStringContainsStringIgnoringCase('horton', $title));
+    }
+
+    public function test_index_combines_filters(): void
+    {
+        $books = $this->getOk('books?title=horton&year_published=1940')->json('data');
+
+        $this->assertCount(1, $books);
+        $this->assertSame('Horton Hatches the Egg', $books[0]['title']);
+    }
+
+    public function test_index_sorts_ascending_and_descending(): void
+    {
+        $asc = collect($this->getOk('books?sort=year_published')->json('data'))->pluck('year_published');
+        $desc = collect($this->getOk('books?sort=-year_published')->json('data'))->pluck('year_published');
+
+        $this->assertSame($asc->sort()->values()->all(), $asc->all());
+        $this->assertSame($desc->sortDesc()->values()->all(), $desc->all());
+    }
+
+    public function test_index_rejects_unknown_sort_column(): void
+    {
+        $this->getJson('/api/v2/books?sort=nope')
+            ->assertUnprocessable()
+            ->assertJsonPath('status', 422)
+            ->assertJsonStructure(['message', 'errors' => ['sort']]);
+    }
+
+    public function test_show_returns_a_book(): void
+    {
+        $this->getOk('books/1')
+            ->assertJsonPath('data.id', 1)
+            ->assertJsonPath('data.title', 'And to Think That I Saw It on Mulberry Street');
+    }
+
+    public function test_show_returns_404_envelope_for_missing_book(): void
+    {
+        $this->assertNotFoundEnvelope('books/9999');
+    }
+
+    public function test_book_stories(): void
+    {
+        $this->getOk('books/1/stories')
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.title', 'And to Think That I Saw It on Mulberry Street');
+    }
+
+    public function test_book_characters(): void
+    {
+        $this->getOk('books/1/characters')
+            ->assertJsonStructure(['data' => [['id', 'name', 'description']]]);
+    }
+
+    public function test_book_quotes(): void
+    {
+        $response = $this->getOk('books/1/quotes');
+
+        $this->assertSame(Book::find(1)->quotes()->count(), count($response->json('data')));
+        $response->assertJsonStructure(['data' => [['id', 'text']]]);
+    }
+
+    public function test_nested_routes_return_404_for_missing_book(): void
+    {
+        foreach (['stories', 'characters', 'quotes'] as $relation) {
+            $this->assertNotFoundEnvelope("books/9999/{$relation}");
+        }
+    }
+}

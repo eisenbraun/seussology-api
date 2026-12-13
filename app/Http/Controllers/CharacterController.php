@@ -2,20 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Resources\BookResource;
+use App\Http\Resources\CharacterResource;
 use App\Models\Character;
+use App\Support\ApiCache;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Collection;
 
 class CharacterController extends Controller
 {
-    public function index () {
-        return response()->json(Character::all(), 200);
+    public function index(): JsonResponse
+    {
+        $characters = ApiCache::remember('characters', fn (): Collection => Character::all());
+
+        return $this->respond(CharacterResource::collection($characters));
     }
 
-    public function show ($id) {
-        return response()->json(Character::find($id), 200);
+    public function show(int $id): JsonResponse
+    {
+        $character = ApiCache::remember("characters.{$id}", fn (): Character => Character::findOrFail($id));
+
+        return $this->respond(new CharacterResource($character));
     }
 
-    public function books ($id) {
-        return response()->json(Character::find($id)->books, 200);
+    public function books(int $id): JsonResponse
+    {
+        $books = ApiCache::remember("characters.{$id}.books", fn (): Collection => Character::findOrFail($id)->books);
+
+        return $this->respond(BookResource::collection($books));
     }
 }

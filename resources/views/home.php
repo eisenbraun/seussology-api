@@ -35,22 +35,22 @@
         <h2 class="display-4">Routes</h2>
         <p>At this time, only GET methods are supported.</p>
         <ul class="list-unstyled">
-          <li>GET <a href="/api/books">/api/books</a></li>
-          <li>GET <a href="/api/books/1">/api/books/1</a></li>
-          <!-- <li>GET <a href="/api/books/1/characters">/api/books/1/characters</a></li> -->
-          <li>GET <a href="/api/books/1/quotes">/api/books/1/quotes</a></li>
-          <!-- <li>GET <a href="/api/characters">/api/characters</a></li>
-          <li>GET <a href="/api/characters/1">/api/characters/1</a></li>
-          <li>GET <a href="/api/characters/1/books">/api/characters/1/books</a></li> -->
-          <li>GET <a href="/api/quotes">/api/quotes</a></li>
-          <li>GET <a href="/api/quotes/1">/api/quotes/1</a></li>
-          <li>GET <a href="/api/quotes/random/10">/api/quotes/random/10</a></li>
+          <li>GET <a href="/api/v2/books">/api/v2/books</a></li>
+          <li>GET <a href="/api/v2/books/1">/api/v2/books/1</a></li>
+          <!-- <li>GET <a href="/api/v2/books/1/characters">/api/v2/books/1/characters</a></li> -->
+          <li>GET <a href="/api/v2/books/1/quotes">/api/v2/books/1/quotes</a></li>
+          <!-- <li>GET <a href="/api/v2/characters">/api/v2/characters</a></li>
+          <li>GET <a href="/api/v2/characters/1">/api/v2/characters/1</a></li>
+          <li>GET <a href="/api/v2/characters/1/books">/api/v2/characters/1/books</a></li> -->
+          <li>GET <a href="/api/v2/quotes">/api/v2/quotes</a></li>
+          <li>GET <a href="/api/v2/quotes/1">/api/v2/quotes/1</a></li>
+          <li>GET <a href="/api/v2/quotes/random/10">/api/v2/quotes/random/10</a></li>
         </ul>
 
         <h2 class="display-4">Usage</h2>
         <p>Retrieve all the books using fetch</p>
 <pre><code class="javascript">
-fetch('https://seussology.info/api/books')
+fetch('https://seussology.info/api/v2/books')
   .then(response => response.json())
   .then(json => console.log(json))
 
@@ -59,7 +59,7 @@ fetch('https://seussology.info/api/books')
 
         <p>Retrieve a book by the book's ID using fetch</p>
 <pre><code class="javascript">
-fetch('https://seussology.info/api/books/1')
+fetch('https://seussology.info/api/v2/books/1')
   .then(response => response.json())
   .then(json => console.log(json))
 

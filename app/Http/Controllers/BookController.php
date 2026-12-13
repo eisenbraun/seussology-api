@@ -2,60 +2,107 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Resources\BookResource;
+use App\Http\Resources\CharacterResource;
+use App\Http\Resources\QuoteResource;
+use App\Http\Resources\StoryResource;
 use App\Models\Book;
+use App\Support\ApiCache;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+
 class BookController extends Controller
 {
-    private function sort ($collection, $request) {
-        $sort = $request->input('sort');
-        
-        if (substr($sort, 0, 1) === '-') {
-            $column = substr($sort, 1);
-            if (in_array($column, $this->columns)) {
-                $collection = $collection->sortByDesc()->values()->all();
-            } 
-        } else if (in_array($sort, $this->columns)) {
-           $collection = $collection->sortBy($sort)->values()->all();
+    /** Query-string fields that filter /books by case-insensitive substring match. */
+    private const FILTERABLE = ['title', 'title_sort', 'year_published', 'description'];
+
+    /** Columns /books can be sorted by; prefix with "-" for descending. */
+    private const SORTABLE = ['id', 'title', 'title_sort', 'year_published'];
+
+    public function index(Request $request): JsonResponse
+    {
+        $request->validate([
+            'sort' => ['nullable', Rule::in([...self::SORTABLE, ...array_map(fn (string $c): string => "-{$c}", self::SORTABLE)])],
+        ]);
+
+        /** @var Collection<int, Book> $books */
+        $books = ApiCache::remember('books', fn (): Collection => Book::whereNotNull('book_cover')->get());
+
+        $books = $this->filter($books, $request->only(self::FILTERABLE));
+
+        if ($sort = $request->string('sort')->toString()) {
+            $books = $this->sort($books, $sort);
         }
 
-        return $collection;
+        return $this->respond(BookResource::collection($books->values()));
     }
 
-    public function index (Request $request) {
-        $books = cache()->rememberForever("books", fn () => Book::whereNotNull('image')->get());
+    public function show(int $id): JsonResponse
+    {
+        $book = ApiCache::remember("books.{$id}", fn (): Book => Book::findOrFail($id));
 
-        if ($request->hasAny(['title', 'title_sort', 'year_published', 'description', 'image'])) {
-            $inputs = $request->all();
-            $books = $books->filter(function ($book) use ($inputs) {
-                $pass = false;
-                foreach ($inputs as $key => $value) {
-                  if (strpos(strtolower($book[$key]), strtolower($value)) !== false) {
-                      $pass = true;
-                  }
+        return $this->respond(new BookResource($book));
+    }
+
+    public function stories(int $id): JsonResponse
+    {
+        $stories = ApiCache::remember("books.{$id}.stories", fn (): Collection => Book::findOrFail($id)->stories);
+
+        return $this->respond(StoryResource::collection($stories));
+    }
+
+    public function characters(int $id): JsonResponse
+    {
+        $characters = ApiCache::remember("books.{$id}.characters", fn (): Collection => Book::findOrFail($id)->characters);
+
+        return $this->respond(CharacterResource::collection($characters));
+    }
+
+    public function quotes(int $id): JsonResponse
+    {
+        $quotes = ApiCache::remember("books.{$id}.quotes", fn (): Collection => Book::findOrFail($id)->quotes);
+
+        return $this->respond(QuoteResource::collection($quotes));
+    }
+
+    /**
+     * Keep books that match every given filter.
+     *
+     * @param  Collection<int, Book>  $books
+     * @param  array<string, mixed>  $filters
+     * @return Collection<int, Book>
+     */
+    private function filter(Collection $books, array $filters): Collection
+    {
+        $filters = array_filter($filters, fn (mixed $value): bool => is_string($value) && $value !== '');
+
+        if ($filters === []) {
+            return $books;
+        }
+
+        return $books->filter(function (Book $book) use ($filters): bool {
+            foreach ($filters as $field => $value) {
+                if (! Str::contains((string) $book->{$field}, $value, ignoreCase: true)) {
+                    return false;
                 }
-                return $pass;
-            });
-        }
+            }
 
-        if ($request->input('sort')) {
-            $books = $this->sort($books, $request);
-        }
-
-        return response()->json($books, 200);
+            return true;
+        });
     }
 
-    public function show ($id) {
-        $book = cache()->rememberForever("books.{$id}", fn() => Book::findOrFail($id));
-        return response()->json($book, 200);
-    }
+    /**
+     * @param  Collection<int, Book>  $books
+     * @return Collection<int, Book>
+     */
+    private function sort(Collection $books, string $sort): Collection
+    {
+        $descending = str_starts_with($sort, '-');
+        $column = ltrim($sort, '-');
 
-    public function characters ($id) {
-        $characters = cache()->rememberForever("books.{$id}.characters", fn() => Book::findOrFail($id)->characters);
-        return response()->json($characters, 200);
-    }
-
-    public function quotes ($id) {
-        $quotes = cache()->rememberForever("books.{$id}.quotes", fn() => Book::findOrFail($id)->quotes);
-        return response()->json($quotes, 200);
+        return $books->sortBy($column, SORT_NATURAL | SORT_FLAG_CASE, $descending);
     }
 }
