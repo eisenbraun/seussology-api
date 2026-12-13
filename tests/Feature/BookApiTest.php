@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Book;
+use Illuminate\Support\Str;
 
 class BookApiTest extends ApiTestCase
 {
@@ -48,6 +49,20 @@ class BookApiTest extends ApiTestCase
             'The Sneetches and Other Stories',
             'Yertle the Turtle and Other Stories',
         ], $titles);
+    }
+
+    public function test_covers_are_title_named_v2_images_that_exist(): void
+    {
+        $books = Book::whereNotNull('book_cover')->get();
+        $this->assertNotEmpty($books);
+
+        foreach ($books as $book) {
+            $file = Str::slug(str_replace("'", '', $book->title)).'.jpg';
+
+            $this->assertSame("/images/book-covers/v2/{$file}", parse_url($book->book_cover, PHP_URL_PATH), $book->title);
+            $this->assertFileExists(public_path("images/book-covers/v2/{$file}"));
+            $this->assertFileExists(public_path("images/book-covers/v2/large/{$file}"));
+        }
     }
 
     public function test_book_quotes_include_their_story(): void

@@ -75,3 +75,4 @@ Seed data lives in `database/seeders`, one seeder per table.
 - **Books** are published editions only (42), numbered by publication year. A collection such as *The Sneetches and Other Stories* is one book.
 - **Stories** are the works inside the books (55). Most books contain one story; collections contain several.
 - **Quotes** link to both the story they come from and that story's book.
+- **Covers** for v2 live in `public/images/book-covers/v2/` (and `v2/large/`), named by the slug of the book title with apostrophes removed, e.g. `the-kings-stilts.jpg`. The numbered files in `book-covers/` are kept unchanged for v1.
