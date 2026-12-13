@@ -341,7 +341,7 @@ class BookSeeder extends Seeder
                 'title_sort' => "Daisy-Head Mayzie",
                 'year_published' => 1995,
                 'description' => "The book is about a schoolgirl named Mayzie who one day suddenly sprouts a bright yellow daisy from her head. This makes her famous and she starts to miss her normal life.",
-                'book_cover' => NULL
+                'book_cover' => "https://seussology.info/images/book-covers/v2/daisy-head-mayzie.webp"
             ],
             [
                 'id' => 42,
@@ -349,7 +349,7 @@ class BookSeeder extends Seeder
                 'title_sort' => "Bippolo Seed and Other Lost Stories",
                 'year_published' => 2011,
                 'description' => "A collection of seven stories first published in magazines in the 1950s: The Bippolo Seed, The Rabbit, the Bear, and the Zinniga-Zanniga, Gustav, the Goldfish, Tadd and Todd, Steak for Supper, The Strange Shirt Spot and The Great Henry McBride.",
-                'book_cover' => NULL
+                'book_cover' => "https://seussology.info/images/book-covers/v2/the-bippolo-seed-and-other-lost-stories.avif"
             ]
         ];
     }
