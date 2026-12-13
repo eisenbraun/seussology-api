@@ -17,6 +17,9 @@ class QuoteController extends Controller
     /** Upper bound for /quotes/random/{limit}. */
     public const RANDOM_MAX = 50;
 
+    /** Relations embedded in every quote response. */
+    private const WITH = ['book:id,title', 'story:id,title'];
+
     public function index(Request $request): JsonResponse
     {
         $quotes = $this->allQuotes();
@@ -31,7 +34,7 @@ class QuoteController extends Controller
 
     public function show(int $id): JsonResponse
     {
-        $quote = ApiCache::remember("quotes.{$id}", fn (): Quote => Quote::with('book:id,title')->findOrFail($id));
+        $quote = ApiCache::remember("quotes.{$id}", fn (): Quote => Quote::with(self::WITH)->findOrFail($id));
 
         return $this->respond(new QuoteResource($quote));
     }
@@ -48,7 +51,7 @@ class QuoteController extends Controller
     public function qotd(): JsonResponse
     {
         $key = 'qotd.'.now()->toDateString();
-        $quote = ApiCache::remember($key, fn (): Quote => Quote::with('book:id,title')->inRandomOrder()->firstOrFail(), now()->endOfDay());
+        $quote = ApiCache::remember($key, fn (): Quote => Quote::with(self::WITH)->inRandomOrder()->firstOrFail(), now()->endOfDay());
 
         return $this->respond(new QuoteResource($quote));
     }
@@ -77,6 +80,6 @@ class QuoteController extends Controller
      */
     private function allQuotes(): Collection
     {
-        return ApiCache::remember('quotes', fn (): Collection => Quote::with('book:id,title')->get());
+        return ApiCache::remember('quotes', fn (): Collection => Quote::with(self::WITH)->get());
     }
 }

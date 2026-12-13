@@ -11,7 +11,14 @@ class QuoteApiTest extends ApiTestCase
     {
         $this->getOk('quotes')
             ->assertJsonCount(Quote::count(), 'data')
-            ->assertJsonStructure(['data' => [['id', 'text', 'book' => ['id', 'title']]]]);
+            ->assertJsonStructure(['data' => [['id', 'text', 'book' => ['id', 'title'], 'story' => ['id', 'title']]]]);
+    }
+
+    public function test_every_quote_story_belongs_to_the_quote_book(): void
+    {
+        $mismatched = Quote::with('story')->get()->filter(fn (Quote $quote): bool => $quote->story->book_id !== $quote->book_id);
+
+        $this->assertCount(0, $mismatched);
     }
 
     public function test_index_filter_matches_text_at_start_of_quote(): void
@@ -27,7 +34,8 @@ class QuoteApiTest extends ApiTestCase
     {
         $this->getOk('quotes/1')
             ->assertJsonPath('data.id', 1)
-            ->assertJsonPath('data.book.id', 1);
+            ->assertJsonPath('data.book.id', 1)
+            ->assertJsonPath('data.story.id', 1);
     }
 
     public function test_show_returns_404_envelope_for_missing_quote(): void

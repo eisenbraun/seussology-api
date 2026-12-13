@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->text('text');
             $table->foreignId('book_id')->constrained();
+            $table->foreignId('story_id')->constrained();
         });
     }
 

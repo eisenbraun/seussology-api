@@ -53,15 +53,16 @@ All are `GET` and prefixed with `/api/v2`.
 | --- | --- |
 | `/books` | Books with a cover. Filter by `title`, `title_sort`, `year_published`, `description` (case-insensitive, all must match). Sort with `sort=title`, `sort=-year_published`, etc. (`id`, `title`, `title_sort`, `year_published`) |
 | `/books/{id}` | A single book |
-| `/books/{id}/stories` | Stories in a book |
+| `/books/{id}/stories` | Stories in a book (collections hold several) |
 | `/books/{id}/characters` | Characters in a book |
 | `/books/{id}/quotes` | Quotes from a book |
 | `/stories` | All stories, with their book |
-| `/stories/{id}` | A single story |
+| `/stories/{id}` | A single story, with its book |
+| `/stories/{id}/quotes` | Quotes from a story |
 | `/characters` | All characters |
 | `/characters/{id}` | A single character |
 | `/characters/{id}/books` | Books a character appears in |
-| `/quotes` | All quotes, with their book. Filter with `text` |
+| `/quotes` | All quotes, with their book and story. Filter with `text` |
 | `/quotes/{id}` | A single quote |
 | `/quotes/random/{limit}` | `limit` random quotes (1–50) |
 | `/quotes/quiz` | A random quote with four book titles to guess from |
@@ -69,4 +70,8 @@ All are `GET` and prefixed with `/api/v2`.
 
 ## Data
 
-Seed data lives in `database/seeders`, one seeder per table. `StorySeeder` currently creates one story per book from `BookSeeder`'s rows.
+Seed data lives in `database/seeders`, one seeder per table.
+
+- **Books** are published editions only (42), numbered by publication year. A collection such as *The Sneetches and Other Stories* is one book.
+- **Stories** are the works inside the books (55). Most books contain one story; collections contain several.
+- **Quotes** link to both the story they come from and that story's book.

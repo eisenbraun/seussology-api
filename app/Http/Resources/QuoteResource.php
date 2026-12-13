@@ -18,6 +18,7 @@ class QuoteResource extends JsonResource
             'id' => $this->id,
             'text' => $this->text,
             'book' => new BookSummaryResource($this->whenLoaded('book')),
+            'story' => new StorySummaryResource($this->whenLoaded('story')),
         ];
     }
 }

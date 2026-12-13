@@ -63,7 +63,7 @@ class BookController extends Controller
 
     public function quotes(int $id): JsonResponse
     {
-        $quotes = ApiCache::remember("books.{$id}.quotes", fn (): Collection => Book::findOrFail($id)->quotes);
+        $quotes = ApiCache::remember("books.{$id}.quotes", fn (): Collection => Book::findOrFail($id)->quotes()->with('story:id,title')->get());
 
         return $this->respond(QuoteResource::collection($quotes));
     }

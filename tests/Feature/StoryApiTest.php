@@ -7,14 +7,28 @@ use App\Models\Story;
 
 class StoryApiTest extends ApiTestCase
 {
-    public function test_every_book_has_a_matching_story(): void
+    public function test_books_are_published_editions_and_hold_all_stories(): void
     {
-        $this->assertSame(Book::count(), Story::count());
+        $this->assertSame(42, Book::count());
+        $this->assertSame(55, Story::count());
 
-        Story::with('book')->get()->each(function (Story $story) {
-            $this->assertNotNull($story->book);
-            $this->assertSame($story->book->title, $story->title);
-        });
+        $this->assertSame(0, Story::doesntHave('book')->count());
+        $this->assertSame(0, Book::doesntHave('stories')->count());
+    }
+
+    public function test_collections_contain_their_stories(): void
+    {
+        $sneetches = Book::where('title', 'The Sneetches and Other Stories')->sole();
+        $bippolo = Book::where('title', 'The Bippolo Seed and Other Lost Stories')->sole();
+
+        $this->assertSame(20, $sneetches->id);
+        $this->assertSame(
+            ['The Sneetches', 'The Zax', 'Too Many Daves', 'What Was I Scared Of?'],
+            $sneetches->stories()->orderBy('id')->pluck('title')->all(),
+        );
+        $this->assertSame(42, $bippolo->id);
+        $this->assertSame(7, $bippolo->stories()->count());
+        $this->assertTrue($bippolo->stories()->where('title', 'The Bippolo Seed')->exists());
     }
 
     public function test_index_lists_stories_with_book_summary(): void
@@ -24,15 +38,32 @@ class StoryApiTest extends ApiTestCase
             ->assertJsonStructure(['data' => [['id', 'title', 'description', 'book' => ['id', 'title']]]]);
     }
 
-    public function test_show_returns_a_story(): void
+    public function test_show_returns_a_story_with_its_book(): void
     {
-        $this->getOk('stories/4')
-            ->assertJsonPath('data.title', 'Horton Hatches the Egg')
-            ->assertJsonPath('data.book.id', 4);
+        $this->getOk('stories/23')
+            ->assertJsonPath('data.title', 'The Zax')
+            ->assertJsonPath('data.book.title', 'The Sneetches and Other Stories');
     }
 
     public function test_show_returns_404_envelope_for_missing_story(): void
     {
         $this->assertNotFoundEnvelope('stories/9999');
+    }
+
+    public function test_story_quotes(): void
+    {
+        $story = Story::has('quotes')->where('book_id', 42)->firstOrFail();
+
+        $quotes = $this->getOk("stories/{$story->id}/quotes")
+            ->assertJsonCount($story->quotes()->count(), 'data')
+            ->assertJsonStructure(['data' => [['id', 'text', 'book' => ['id', 'title']]]])
+            ->json('data');
+
+        $this->assertSame(42, $quotes[0]['book']['id']);
+    }
+
+    public function test_story_quotes_returns_404_envelope_for_missing_story(): void
+    {
+        $this->assertNotFoundEnvelope('stories/9999/quotes');
     }
 }

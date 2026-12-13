@@ -34,6 +34,27 @@ class BookApiTest extends ApiTestCase
         $this->assertSame('Horton Hatches the Egg', $books[0]['title']);
     }
 
+    public function test_books_are_numbered_sequentially(): void
+    {
+        $this->assertSame(range(1, 42), Book::orderBy('id')->pluck('id')->all());
+    }
+
+    public function test_collections_with_covers_are_listed(): void
+    {
+        $titles = collect($this->getOk('books?title=and other stories')->json('data'))->pluck('title')->sort()->values()->all();
+
+        $this->assertSame([
+            'I Can Lick 30 Tigers Today! and Other Stories',
+            'The Sneetches and Other Stories',
+            'Yertle the Turtle and Other Stories',
+        ], $titles);
+    }
+
+    public function test_book_quotes_include_their_story(): void
+    {
+        $this->getOk('books/20/quotes')->assertJsonStructure(['data' => [['id', 'text', 'story' => ['id', 'title']]]]);
+    }
+
     public function test_index_sorts_ascending_and_descending(): void
     {
         $asc = collect($this->getOk('books?sort=year_published')->json('data'))->pluck('year_published');

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 class BookSeeder extends Seeder
 {
     /**
-     * Books. Stories are derived from these rows in StorySeeder.
+     * Published books only, numbered by publication order. Collections are single books whose stories live in StorySeeder.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -81,30 +81,6 @@ class BookSeeder extends Seeder
             ],
             [
                 'id' => 9,
-                'title' => "The Big Brag",
-                'title_sort' => "Big Brag",
-                'year_published' => 1950,
-                'description' => "A rabbit and a bear, both boast that they are the \"best of the beasts\", because of the range of their hearing and smelling abilities, respectively.",
-                'book_cover' => "https://seussology.info/images/book-covers/45.jpg"
-            ],
-            [
-                'id' => 10,
-                'title' => "Gertrude McFuzz",
-                'title_sort' => "Gertrude McFuzz",
-                'year_published' => 1950,
-                'description' => "The \"girl-bird\" Gertrude McFuzz, has a small, plain tail and envies Lolla-Lee-Lou, who has two tail feathers.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 11,
-                'title' => "Yertle the Turtle",
-                'title_sort' => "Yertle the Turtle",
-                'year_published' => 1950,
-                'description' => "Unsatisfied with the stone that serves as his throne, the king turtle commands the other turtles to stack themselves beneath him so that he can see further and expand his kingdom.",
-                'book_cover' => "https://seussology.info/images/book-covers/43.jpg"
-            ],
-            [
-                'id' => 12,
                 'title' => "Scrambled Eggs Super!",
                 'title_sort' => "Scrambled Eggs Super!",
                 'year_published' => 1953,
@@ -112,7 +88,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/28.jpg"
             ],
             [
-                'id' => 13,
+                'id' => 10,
                 'title' => "Horton Hears a Who!",
                 'title_sort' => "Horton Hears a Who!",
                 'year_published' => 1954,
@@ -120,7 +96,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/11.jpg"
             ],
             [
-                'id' => 14,
+                'id' => 11,
                 'title' => "On Beyond Zebra!",
                 'title_sort' => "On Beyond Zebra!",
                 'year_published' => 1955,
@@ -128,7 +104,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/26.jpg"
             ],
             [
-                'id' => 15,
+                'id' => 12,
                 'title' => "If I Ran the Circus",
                 'title_sort' => "If I Ran the Circus",
                 'year_published' => 1956,
@@ -136,7 +112,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/18.jpg"
             ],
             [
-                'id' => 16,
+                'id' => 13,
                 'title' => "The Cat in the Hat",
                 'title_sort' => "Cat in the Hat",
                 'year_published' => 1957,
@@ -144,7 +120,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/31.jpg"
             ],
             [
-                'id' => 17,
+                'id' => 14,
                 'title' => "How the Grinch Stole Christmas!",
                 'title_sort' => "How the Grinch Stole Christmas!",
                 'year_published' => 1957,
@@ -152,7 +128,15 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/12.jpg"
             ],
             [
-                'id' => 18,
+                'id' => 15,
+                'title' => "Yertle the Turtle and Other Stories",
+                'title_sort' => "Yertle the Turtle and Other Stories",
+                'year_published' => 1958,
+                'description' => "A collection of three stories: Yertle the Turtle, Gertrude McFuzz and The Big Brag.",
+                'book_cover' => "https://seussology.info/images/book-covers/43.jpg"
+            ],
+            [
+                'id' => 16,
                 'title' => "The Cat in the Hat Comes Back",
                 'title_sort' => "Cat in the Hat Comes Back",
                 'year_published' => 1958,
@@ -160,7 +144,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/32.jpg"
             ],
             [
-                'id' => 19,
+                'id' => 17,
                 'title' => "Happy Birthday to You!",
                 'title_sort' => "Happy Birthday to You!",
                 'year_published' => 1959,
@@ -168,7 +152,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/8.jpg"
             ],
             [
-                'id' => 20,
+                'id' => 18,
                 'title' => "One Fish Two Fish Red Fish Blue Fish",
                 'title_sort' => "One Fish Two Fish Red Fish Blue Fish",
                 'year_published' => 1960,
@@ -176,7 +160,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/27.jpg"
             ],
             [
-                'id' => 21,
+                'id' => 19,
                 'title' => "Green Eggs and Ham",
                 'title_sort' => "Green Eggs and Ham",
                 'year_published' => 1960,
@@ -184,39 +168,15 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/7.jpg"
             ],
             [
-                'id' => 22,
-                'title' => "The Sneetches",
-                'title_sort' => "Sneetches",
+                'id' => 20,
+                'title' => "The Sneetches and Other Stories",
+                'title_sort' => "Sneetches and Other Stories",
                 'year_published' => 1961,
-                'description' => "Because the star-bellied sneetches are being prejudicial to the plain-bellied Sneetches, a \"fix-it-up chappie\" named Sylvester McMonkey McBean appears and offers the Sneetches without stars a chance to have them by going through his Star-On Machine.",
+                'description' => "A collection of four stories: The Sneetches, The Zax, Too Many Daves and What Was I Scared Of?",
                 'book_cover' => "https://seussology.info/images/book-covers/40.jpg"
             ],
             [
-                'id' => 23,
-                'title' => "The Zax",
-                'title_sort' => "Zax",
-                'year_published' => 1961,
-                'description' => "A North-going Zax and a South-going Zax meet face to face in the Prairie of Prax. They refuse to move out of the way for one another and end up staying there.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 24,
-                'title' => "Too Many Daves",
-                'title_sort' => "Too Many Daves",
-                'year_published' => 1961,
-                'description' => "A mother, Mrs. McCave, who named all 23 of her sons Dave and has trouble telling them apart.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 25,
-                'title' => "What Was I Scared Of?",
-                'title_sort' => "What Was I Scared Of?",
-                'year_published' => 1961,
-                'description' => "The tale of a character who repeatedly meets up with an empty pair of pale-green pants and has to learn to accept them.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 26,
+                'id' => 21,
                 'title' => "Dr. Seuss's Sleep Book",
                 'title_sort' => "Sleep Book",
                 'year_published' => 1962,
@@ -224,7 +184,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/5.jpg"
             ],
             [
-                'id' => 27,
+                'id' => 22,
                 'title' => "Dr. Seuss's ABC",
                 'title_sort' => "ABC",
                 'year_published' => 1963,
@@ -232,7 +192,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/4.jpg"
             ],
             [
-                'id' => 28,
+                'id' => 23,
                 'title' => "Hop on Pop",
                 'title_sort' => "Hop on Pop",
                 'year_published' => 1963,
@@ -240,7 +200,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/9.jpg"
             ],
             [
-                'id' => 29,
+                'id' => 24,
                 'title' => "Fox in Socks",
                 'title_sort' => "Fox in Socks",
                 'year_published' => 1965,
@@ -248,7 +208,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/6.jpg"
             ],
             [
-                'id' => 30,
+                'id' => 25,
                 'title' => "I Had Trouble in Getting to Solla Sollew",
                 'title_sort' => "I Had Trouble in Getting to Solla Sollew",
                 'year_published' => 1965,
@@ -256,7 +216,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/17.jpg"
             ],
             [
-                'id' => 31,
+                'id' => 26,
                 'title' => "The Foot Book",
                 'title_sort' => "Foot Book",
                 'year_published' => 1968,
@@ -264,31 +224,15 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/35.jpg"
             ],
             [
-                'id' => 32,
-                'title' => "I Can Lick 30 Tigers Today!",
-                'title_sort' => "I Can Lick 30 Tigers Today!",
+                'id' => 27,
+                'title' => "I Can Lick 30 Tigers Today! and Other Stories",
+                'title_sort' => "I Can Lick 30 Tigers Today! and Other Stories",
                 'year_published' => 1969,
-                'description' => "The title story concerns a boy who brags that he can fight 30 tigers and win.",
+                'description' => "A collection of three stories: I Can Lick 30 Tigers Today!, King Looie Katz and The Glunk That Got Thunk.",
                 'book_cover' => "https://seussology.info/images/book-covers/15.jpg"
             ],
             [
-                'id' => 33,
-                'title' => "King Looie Katz",
-                'title_sort' => "King Looie Katz",
-                'year_published' => 1969,
-                'description' => "King Looie boasts about his royal tail and insists it be carried around. Soon, all cats in the kingdom are carrying tails!",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 34,
-                'title' => "The Glunk That Got Thunk",
-                'title_sort' => "Glunk That Got Thunk",
-                'year_published' => 1969,
-                'description' => "An imaginative young cat thinks up a huge creature called a Glunk. She tries to 'un-thunk' the Glunk, but learns it will take teamwork to rid themselves of him!",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 35,
+                'id' => 28,
                 'title' => "Mr. Brown Can Moo! Can You?: Dr. Seuss's Book of Wonderful Noises!",
                 'title_sort' => "Mr. Brown Can Moo! Can You?: Dr. Seuss's Book of Wonderful Noises!",
                 'year_published' => 1970,
@@ -296,7 +240,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/22.jpg"
             ],
             [
-                'id' => 36,
+                'id' => 29,
                 'title' => "The Lorax",
                 'title_sort' => "Lorax",
                 'year_published' => 1971,
@@ -304,7 +248,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/37.jpg"
             ],
             [
-                'id' => 37,
+                'id' => 30,
                 'title' => "Marvin K. Mooney Will You Please Go Now!",
                 'title_sort' => "Marvin K. Mooney Will You Please Go Now!",
                 'year_published' => 1972,
@@ -312,7 +256,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/20.jpg"
             ],
             [
-                'id' => 38,
+                'id' => 31,
                 'title' => "Did I Ever Tell You How Lucky You Are?",
                 'title_sort' => "Did I Ever Tell You How Lucky You Are?",
                 'year_published' => 1973,
@@ -320,7 +264,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/3.jpg"
             ],
             [
-                'id' => 39,
+                'id' => 32,
                 'title' => "The Shape of Me and Other Stuff",
                 'title_sort' => "Shape of Me and Other Stuff",
                 'year_published' => 1973,
@@ -328,7 +272,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/39.jpg"
             ],
             [
-                'id' => 40,
+                'id' => 33,
                 'title' => "There's a Wocket in My Pocket!",
                 'title_sort' => "There's a Wocket in My Pocket!",
                 'year_published' => 1974,
@@ -336,7 +280,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/41.jpg"
             ],
             [
-                'id' => 41,
+                'id' => 34,
                 'title' => "Oh, the Thinks You Can Think!",
                 'title_sort' => "Oh, the Thinks You Can Think!",
                 'year_published' => 1975,
@@ -344,7 +288,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/25.jpg"
             ],
             [
-                'id' => 42,
+                'id' => 35,
                 'title' => "I Can Read with My Eyes Shut!",
                 'title_sort' => "I Can Read with My Eyes Shut!",
                 'year_published' => 1978,
@@ -352,7 +296,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/16.jpg"
             ],
             [
-                'id' => 43,
+                'id' => 36,
                 'title' => "Oh Say Can You Say?",
                 'title_sort' => "Oh Say Can You Say?",
                 'year_published' => 1979,
@@ -360,7 +304,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/23.jpg"
             ],
             [
-                'id' => 44,
+                'id' => 37,
                 'title' => "Hunches in Bunches",
                 'title_sort' => "Hunches in Bunches",
                 'year_published' => 1982,
@@ -368,7 +312,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/13.jpg"
             ],
             [
-                'id' => 45,
+                'id' => 38,
                 'title' => "The Butter Battle Book",
                 'title_sort' => "Butter Battle Book",
                 'year_published' => 1984,
@@ -376,7 +320,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/30.jpg"
             ],
             [
-                'id' => 46,
+                'id' => 39,
                 'title' => "You're Only Old Once!",
                 'title_sort' => "You're Only Old Once!",
                 'year_published' => 1986,
@@ -384,7 +328,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/44.jpg"
             ],
             [
-                'id' => 47,
+                'id' => 40,
                 'title' => "Oh, the Places You'll Go!",
                 'title_sort' => "Oh, the Places You'll Go!",
                 'year_published' => 1990,
@@ -392,7 +336,7 @@ class BookSeeder extends Seeder
                 'book_cover' => "https://seussology.info/images/book-covers/24.jpg"
             ],
             [
-                'id' => 48,
+                'id' => 41,
                 'title' => "Daisy-Head Mayzie",
                 'title_sort' => "Daisy-Head Mayzie",
                 'year_published' => 1995,
@@ -400,59 +344,11 @@ class BookSeeder extends Seeder
                 'book_cover' => NULL
             ],
             [
-                'id' => 49,
-                'title' => "The Bippolo Seed",
-                'title_sort' => "Bippolo Seed",
+                'id' => 42,
+                'title' => "The Bippolo Seed and Other Lost Stories",
+                'title_sort' => "Bippolo Seed and Other Lost Stories",
                 'year_published' => 2011,
-                'description' => "A duck finds a rare seed that can grant wishes, but a cat tells him to wish for more than he needs.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 50,
-                'title' => "The Rabbit, the Bear, and the Zinniga-Zanniga",
-                'title_sort' => "Rabbit, the Bear, and the Zinniga-Zanniga",
-                'year_published' => 2011,
-                'description' => "A rabbit escapes being eaten by convincing the bear that he has a rare but serious disorder.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 51,
-                'title' => "Gustav, the Goldfish",
-                'title_sort' => "Gustav, the Goldfish",
-                'year_published' => 2011,
-                'description' => "A boy overfeeds a goldfish, causing it to grow until it fills a cellar.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 52,
-                'title' => "Tadd and Todd",
-                'title_sort' => "Tadd and Todd",
-                'year_published' => 2011,
-                'description' => "Two identical twins don't like being the same, so they try to be different by enhancing their looks but fail.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 53,
-                'title' => "Steak for Supper",
-                'title_sort' => "Steak for Supper",
-                'year_published' => 2011,
-                'description' => "A boy brags about his steak dinner, causing strange beasts to follow him home.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 54,
-                'title' => "The Strange Shirt Spot",
-                'title_sort' => "Strange Shirt Spot",
-                'year_published' => 2011,
-                'description' => "A boy gets dirt on himself, to his mother's dismay, so he tries to get it off but fails.",
-                'book_cover' => NULL
-            ],
-            [
-                'id' => 55,
-                'title' => "The Great Henry McBride",
-                'title_sort' => "Great Henry McBride",
-                'year_published' => 2011,
-                'description' => "A boy dreams of having five jobs, all at once.",
+                'description' => "A collection of seven stories first published in magazines in the 1950s: The Bippolo Seed, The Rabbit, the Bear, and the Zinniga-Zanniga, Gustav, the Goldfish, Tadd and Todd, Steak for Supper, The Strange Shirt Spot and The Great Henry McBride.",
                 'book_cover' => NULL
             ]
         ];
