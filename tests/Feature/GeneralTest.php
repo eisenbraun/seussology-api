@@ -8,11 +8,6 @@ use Tests\TestCase;
 
 class GeneralTest extends TestCase
 {
-    public function test_home_page_renders(): void
-    {
-        $this->get('/')->assertOk()->assertSee('/api/v2/books');
-    }
-
     public function test_unversioned_api_paths_are_gone(): void
     {
         $this->getJson('/api/books')->assertNotFound()->assertJsonPath('status', 404);

@@ -1,0 +1,956 @@
+openapi: 3.1.0
+info:
+  title: Seussology API
+  version: 2.0.0
+  summary: Books, stories, characters and quotes by Dr. Seuss.
+  description: |
+    The Seussology API is a RESTful web service for information about the books written by
+    Theodore Geisel, better known as Dr. Seuss.
+
+    ## Quick start (JavaScript)
+    Get a book with `fetch`. No API key is needed:
+
+    ```js
+    const response = await fetch('https://seussology.info/api/v2/books/1');
+    const { status, data } = await response.json();
+
+    console.log(data.title); // "And to Think That I Saw It on Mulberry Street"
+    ```
+
+    Every operation below includes a ready-to-run JavaScript example.
+
+    ## Responses
+    Every successful response is wrapped in an envelope:
+
+    ```json
+    { "status": 200, "data": { } }
+    ```
+
+    Errors use the same `status` property with a `message` (and `errors` for validation failures):
+
+    ```json
+    { "status": 404, "message": "Resource not found" }
+    ```
+
+    ## Books and stories
+    **Books** are published editions. **Stories** are the works inside them: most books contain a
+    single story, while collections such as *The Sneetches and Other Stories* contain several.
+
+    ## Sandbox (simulated writes)
+    For learning purposes, the API supports `POST`, `PUT`, `PATCH` and `DELETE`. Writes never change
+    the real data. Instead:
+
+    1. Create a sandbox with `POST /sandbox`. You get a `token` that is valid for 24 hours.
+    2. Send it in the `X-Sandbox-Token` header. Every request with that header, reads included,
+       uses your private copy of the data.
+    3. Requests without the header always see the original data.
+
+    ```js
+    const api = 'https://seussology.info/api/v2';
+
+    // 1. Create a sandbox
+    const { data: sandbox } = await (await fetch(`${api}/sandbox`, { method: 'POST' })).json();
+    const headers = { 'X-Sandbox-Token': sandbox.token, 'Content-Type': 'application/json' };
+
+    // 2. Add a book to your sandbox
+    const created = await fetch(`${api}/books`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ title: 'My Seuss Book', year_published: 2026, description: 'A test.' }),
+    });
+    const { data: book } = await created.json();
+
+    // 3. Read it back (only visible with your token)
+    const { data } = await (await fetch(`${api}/books/${book.id}`, { headers })).json();
+    ```
+
+    In these docs, paste your token into the **X-Sandbox-Token** authentication field to try write requests.
+  contact:
+    name: Michael Eisenbraun
+    url: https://michaeleisenbraun.com/
+  license:
+    name: Data for educational use. Not endorsed by or affiliated with Penguin Random House.
+
+servers:
+  - url: /api/v2
+    description: This server
+
+tags:
+  - name: Books
+    description: Published books, including collections of stories.
+  - name: Stories
+    description: Individual stories and the book that contains each one.
+  - name: Characters
+    description: Characters and the books they appear in.
+  - name: Quotes
+    description: Quotes, random quotes, the quote of the day and a quiz.
+  - name: Sandbox
+    description: Private, temporary copies of the data for trying out write requests.
+
+# Reads work with or without a sandbox token.
+security:
+  - {}
+  - sandboxToken: []
+
+paths:
+  /books:
+    get:
+      tags: [Books]
+      operationId: listBooks
+      summary: List books
+      description: Books that have a cover. Filters match case-insensitively and must all match.
+      parameters:
+        - { name: title, in: query, schema: { type: string }, example: horton, description: Part of the title. }
+        - { name: title_sort, in: query, schema: { type: string }, description: Part of the sort title. }
+        - { name: year_published, in: query, schema: { type: string }, example: '1957', description: Part of the year. }
+        - { name: description, in: query, schema: { type: string }, description: Part of the description. }
+        - name: sort
+          in: query
+          description: Sort column. Prefix with `-` for descending order.
+          schema:
+            type: string
+            enum: [id, -id, title, -title, title_sort, -title_sort, year_published, -year_published]
+          example: -year_published
+      responses:
+        '200': { $ref: '#/components/responses/BookList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    post:
+      tags: [Books]
+      operationId: createBook
+      summary: Create a book
+      description: Sandbox only. `title_sort` defaults to the title without a leading article.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/BookInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Book' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /books/random:
+    get:
+      tags: [Books]
+      operationId: randomBook
+      summary: Get a random book
+      description: One random book that has a cover.
+      responses:
+        '200': { $ref: '#/components/responses/Book' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /books/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Books]
+      operationId: getBook
+      summary: Get a book
+      responses:
+        '200': { $ref: '#/components/responses/Book' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Books]
+      operationId: replaceBook
+      summary: Replace a book
+      description: Sandbox only. Every required field must be sent.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/BookInput' }
+      responses:
+        '200': { $ref: '#/components/responses/Book' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    patch:
+      tags: [Books]
+      operationId: updateBook
+      summary: Update a book
+      description: Sandbox only. Only the fields sent are changed.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/BookPatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Book' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [Books]
+      operationId: deleteBook
+      summary: Delete a book
+      description: Sandbox only. Also deletes the book's stories, quotes and character links.
+      security: [{ sandboxToken: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Deleted' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /books/{id}/stories:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Books]
+      operationId: listBookStories
+      summary: List the stories in a book
+      responses:
+        '200': { $ref: '#/components/responses/StoryList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /books/{id}/characters:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Books]
+      operationId: listBookCharacters
+      summary: List the characters in a book
+      responses:
+        '200': { $ref: '#/components/responses/CharacterList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /books/{id}/quotes:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Books]
+      operationId: listBookQuotes
+      summary: List the quotes from a book
+      description: Each quote includes the story it comes from.
+      responses:
+        '200': { $ref: '#/components/responses/QuoteList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /stories:
+    get:
+      tags: [Stories]
+      operationId: listStories
+      summary: List stories
+      description: Every story, with the book that contains it.
+      responses:
+        '200': { $ref: '#/components/responses/StoryList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+    post:
+      tags: [Stories]
+      operationId: createStory
+      summary: Create a story
+      description: Sandbox only.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/StoryInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Story' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /stories/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Stories]
+      operationId: getStory
+      summary: Get a story
+      responses:
+        '200': { $ref: '#/components/responses/Story' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Stories]
+      operationId: replaceStory
+      summary: Replace a story
+      description: Sandbox only. Moving a story to another book moves its quotes too.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/StoryInput' }
+      responses:
+        '200': { $ref: '#/components/responses/Story' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    patch:
+      tags: [Stories]
+      operationId: updateStory
+      summary: Update a story
+      description: Sandbox only. Moving a story to another book moves its quotes too.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/StoryPatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Story' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [Stories]
+      operationId: deleteStory
+      summary: Delete a story
+      description: Sandbox only. Also deletes the story's quotes.
+      security: [{ sandboxToken: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Deleted' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /stories/{id}/quotes:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Stories]
+      operationId: listStoryQuotes
+      summary: List the quotes from a story
+      responses:
+        '200': { $ref: '#/components/responses/QuoteList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /characters:
+    get:
+      tags: [Characters]
+      operationId: listCharacters
+      summary: List characters
+      responses:
+        '200': { $ref: '#/components/responses/CharacterList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+    post:
+      tags: [Characters]
+      operationId: createCharacter
+      summary: Create a character
+      description: Sandbox only. `book_ids` links the character to books.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/CharacterInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Character' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /characters/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Characters]
+      operationId: getCharacter
+      summary: Get a character
+      responses:
+        '200': { $ref: '#/components/responses/Character' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Characters]
+      operationId: replaceCharacter
+      summary: Replace a character
+      description: Sandbox only. When `book_ids` is sent, it replaces the character's book links.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/CharacterInput' }
+      responses:
+        '200': { $ref: '#/components/responses/Character' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    patch:
+      tags: [Characters]
+      operationId: updateCharacter
+      summary: Update a character
+      description: Sandbox only. When `book_ids` is sent, it replaces the character's book links.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/CharacterPatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Character' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [Characters]
+      operationId: deleteCharacter
+      summary: Delete a character
+      description: Sandbox only. Also removes the character's book links.
+      security: [{ sandboxToken: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Deleted' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /characters/{id}/books:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Characters]
+      operationId: listCharacterBooks
+      summary: List the books a character appears in
+      responses:
+        '200': { $ref: '#/components/responses/BookList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /quotes:
+    get:
+      tags: [Quotes]
+      operationId: listQuotes
+      summary: List quotes
+      description: Every quote, with its book and story.
+      parameters:
+        - { name: text, in: query, schema: { type: string }, example: thinks, description: Part of the quote text (case-insensitive). }
+      responses:
+        '200': { $ref: '#/components/responses/QuoteList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+    post:
+      tags: [Quotes]
+      operationId: createQuote
+      summary: Create a quote
+      description: Sandbox only. The quote's book is taken from its story.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/QuoteInput' }
+      responses:
+        '201': { $ref: '#/components/responses/Quote' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /quotes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Quotes]
+      operationId: getQuote
+      summary: Get a quote
+      responses:
+        '200': { $ref: '#/components/responses/Quote' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Quotes]
+      operationId: replaceQuote
+      summary: Replace a quote
+      description: Sandbox only. The quote's book is taken from its story.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/QuoteInput' }
+      responses:
+        '200': { $ref: '#/components/responses/Quote' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    patch:
+      tags: [Quotes]
+      operationId: updateQuote
+      summary: Update a quote
+      description: Sandbox only. The quote's book is taken from its story.
+      security: [{ sandboxToken: [] }]
+      requestBody: { $ref: '#/components/requestBodies/QuotePatch' }
+      responses:
+        '200': { $ref: '#/components/responses/Quote' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [Quotes]
+      operationId: deleteQuote
+      summary: Delete a quote
+      description: Sandbox only.
+      security: [{ sandboxToken: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Deleted' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /quotes/random/{limit}:
+    get:
+      tags: [Quotes]
+      operationId: randomQuotes
+      summary: Get random quotes
+      parameters:
+        - name: limit
+          in: path
+          required: true
+          description: How many quotes to return.
+          schema: { type: integer, minimum: 1, maximum: 50 }
+          example: 5
+      responses:
+        '200': { $ref: '#/components/responses/QuoteList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+
+  /quotes/quiz:
+    get:
+      tags: [Quotes]
+      operationId: quoteQuiz
+      summary: Get a quiz question
+      description: A random quote and four book titles. `answer` is the book the quote comes from.
+      responses:
+        '200':
+          description: A quiz question.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, data]
+                properties:
+                  status: { type: integer, example: 200 }
+                  data: { $ref: '#/components/schemas/QuizQuestion' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+
+  /qotd:
+    get:
+      tags: [Quotes]
+      operationId: quoteOfTheDay
+      summary: Get the quote of the day
+      description: The same quote is returned all day.
+      responses:
+        '200': { $ref: '#/components/responses/Quote' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+
+  /sandbox:
+    post:
+      tags: [Sandbox]
+      operationId: createSandbox
+      summary: Create a sandbox
+      description: |
+        Creates a private copy of the data and returns its token. Send the token in the
+        `X-Sandbox-Token` header to read and write that copy. Limited to 10 per hour per IP address.
+      security: [{}]
+      responses:
+        '201': { $ref: '#/components/responses/Sandbox' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503':
+          description: The server holds the maximum number of sandboxes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { status: 503, message: The sandbox is at capacity. Please try again later. }
+    get:
+      tags: [Sandbox]
+      operationId: getSandbox
+      summary: Get the current sandbox
+      security: [{ sandboxToken: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Sandbox' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+    delete:
+      tags: [Sandbox]
+      operationId: deleteSandbox
+      summary: Delete the current sandbox
+      description: Deletes the sandbox before it expires. The token stops working.
+      security: [{ sandboxToken: [] }]
+      responses:
+        '200':
+          description: The sandbox was deleted.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, data]
+                properties:
+                  status: { type: integer, example: 200 }
+                  data:
+                    type: object
+                    required: [token, deleted]
+                    properties:
+                      token: { type: string }
+                      deleted: { type: boolean, const: true }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '403': { $ref: '#/components/responses/SandboxRequired' }
+
+components:
+  securitySchemes:
+    sandboxToken:
+      type: apiKey
+      in: header
+      name: X-Sandbox-Token
+      description: Token from `POST /sandbox`. Requests that send it use your private copy of the data.
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+      example: 1
+
+  schemas:
+    Book:
+      type: object
+      required: [id, title, title_sort, year_published, description, book_cover]
+      properties:
+        id: { type: integer, example: 16 }
+        title: { type: string, example: The Cat in the Hat }
+        title_sort: { type: string, example: Cat in the Hat, description: Title used for alphabetical sorting. }
+        year_published: { type: integer, example: 1957 }
+        description: { type: string }
+        book_cover:
+          type: [string, 'null']
+          format: uri
+          example: https://seussology.info/images/book-covers/v2/the-cat-in-the-hat.jpg
+
+    BookSummary:
+      type: object
+      required: [id, title]
+      properties:
+        id: { type: integer, example: 20 }
+        title: { type: string, example: The Sneetches and Other Stories }
+
+    Story:
+      type: object
+      required: [id, title, description]
+      properties:
+        id: { type: integer, example: 23 }
+        title: { type: string, example: The Zax }
+        description: { type: string }
+        book:
+          $ref: '#/components/schemas/BookSummary'
+          description: The book that contains the story. Not included when listing a book's stories.
+
+    StorySummary:
+      type: object
+      required: [id, title]
+      properties:
+        id: { type: integer, example: 23 }
+        title: { type: string, example: The Zax }
+
+    Quote:
+      type: object
+      required: [id, text]
+      properties:
+        id: { type: integer, example: 1 }
+        text: { type: string, example: Stop telling such outlandish tales. Stop turning minnows into whales. }
+        book:
+          $ref: '#/components/schemas/BookSummary'
+          description: Not included when listing a book's quotes.
+        story:
+          $ref: '#/components/schemas/StorySummary'
+          description: Not included when listing a story's quotes.
+
+    Character:
+      type: object
+      required: [id, name, description]
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: Marco }
+        description: { type: string }
+
+    QuizQuestion:
+      type: object
+      required: [quote, answers, answer]
+      properties:
+        quote: { type: string, example: I meant what I said and I said what I meant. }
+        answers:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items: { type: string }
+        answer: { type: string, example: Horton Hatches the Egg }
+
+    Sandbox:
+      type: object
+      required: [token, expires_at]
+      properties:
+        token: { type: string, description: A ULID., example: 01KCDZ8R9Z6Q3J1W4N2B7E5XHM }
+        expires_at: { type: string, format: date-time }
+
+    Deleted:
+      type: object
+      required: [id, deleted]
+      properties:
+        id: { type: integer, example: 20 }
+        deleted: { type: boolean, const: true }
+
+    Error:
+      type: object
+      required: [status, message]
+      properties:
+        status: { type: integer, example: 404 }
+        message: { type: string, example: Resource not found }
+
+    ValidationError:
+      type: object
+      required: [status, message, errors]
+      properties:
+        status: { type: integer, example: 422 }
+        message: { type: string, example: The title field is required. }
+        errors:
+          type: object
+          description: Messages for each invalid field.
+          additionalProperties:
+            type: array
+            items: { type: string }
+          example: { title: [The title field is required.] }
+
+    BookInput:
+      type: object
+      required: [title, year_published, description]
+      properties:
+        title: { type: string, maxLength: 255, example: The Cat in the Hat Comes Back Again }
+        title_sort: { type: [string, 'null'], maxLength: 255, description: Defaults to the title without a leading article. }
+        year_published: { type: integer, minimum: 1900, maximum: 2100, example: 2026 }
+        description: { type: string, maxLength: 5000, example: The Cat returns for one more visit. }
+        book_cover: { type: [string, 'null'], format: uri, maxLength: 255 }
+
+    BookPatch:
+      type: object
+      properties:
+        title: { type: string, maxLength: 255 }
+        title_sort: { type: string, maxLength: 255 }
+        year_published: { type: integer, minimum: 1900, maximum: 2100 }
+        description: { type: string, maxLength: 5000 }
+        book_cover: { type: [string, 'null'], format: uri, maxLength: 255 }
+      example: { title: A Better Title }
+
+    StoryInput:
+      type: object
+      required: [title, description, book_id]
+      properties:
+        title: { type: string, maxLength: 255, example: The Zax Return }
+        description: { type: string, maxLength: 5000, example: Two Zax meet again. }
+        book_id: { type: integer, example: 20 }
+
+    StoryPatch:
+      type: object
+      properties:
+        title: { type: string, maxLength: 255 }
+        description: { type: string, maxLength: 5000 }
+        book_id: { type: integer }
+      example: { title: A Better Title }
+
+    QuoteInput:
+      type: object
+      required: [text, story_id]
+      properties:
+        text: { type: string, maxLength: 1000, example: A brand new rhyme. }
+        story_id: { type: integer, example: 23 }
+
+    QuotePatch:
+      type: object
+      properties:
+        text: { type: string, maxLength: 1000 }
+        story_id: { type: integer }
+      example: { text: A better rhyme. }
+
+    CharacterInput:
+      type: object
+      required: [name, description]
+      properties:
+        name: { type: string, maxLength: 255, example: Sam-I-Am }
+        description: { type: string, maxLength: 5000, example: Persistent about green eggs and ham. }
+        book_ids:
+          type: array
+          maxItems: 100
+          items: { type: integer }
+          example: [19]
+
+    CharacterPatch:
+      type: object
+      properties:
+        name: { type: string, maxLength: 255 }
+        description: { type: string, maxLength: 5000 }
+        book_ids:
+          type: array
+          maxItems: 100
+          items: { type: integer }
+      example: { name: Sam }
+
+  requestBodies:
+    BookInput:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/BookInput' }
+    BookPatch:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/BookPatch' }
+    StoryInput:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/StoryInput' }
+    StoryPatch:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/StoryPatch' }
+    QuoteInput:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/QuoteInput' }
+    QuotePatch:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/QuotePatch' }
+    CharacterInput:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/CharacterInput' }
+    CharacterPatch:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/CharacterPatch' }
+
+  responses:
+    Book:
+      description: A book.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data: { $ref: '#/components/schemas/Book' }
+    BookList:
+      description: A list of books.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data:
+                type: array
+                items: { $ref: '#/components/schemas/Book' }
+    Story:
+      description: A story.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data: { $ref: '#/components/schemas/Story' }
+    StoryList:
+      description: A list of stories.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data:
+                type: array
+                items: { $ref: '#/components/schemas/Story' }
+    Character:
+      description: A character.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data: { $ref: '#/components/schemas/Character' }
+    CharacterList:
+      description: A list of characters.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data:
+                type: array
+                items: { $ref: '#/components/schemas/Character' }
+    Quote:
+      description: A quote.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data: { $ref: '#/components/schemas/Quote' }
+    QuoteList:
+      description: A list of quotes.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data:
+                type: array
+                items: { $ref: '#/components/schemas/Quote' }
+    Sandbox:
+      description: A sandbox and when it expires.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 201 }
+              data: { $ref: '#/components/schemas/Sandbox' }
+    Deleted:
+      description: The record was deleted.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status, data]
+            properties:
+              status: { type: integer, example: 200 }
+              data: { $ref: '#/components/schemas/Deleted' }
+    NotFound:
+      description: No record has that id.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { status: 404, message: Resource not found }
+    InvalidSandboxToken:
+      description: The X-Sandbox-Token header was sent, but the token is invalid or expired.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { status: 401, message: Invalid or expired sandbox token. Create a new one with POST /api/v2/sandbox. }
+    SandboxRequired:
+      description: No sandbox token was sent, or the sandbox has reached its row limit.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { status: 403, message: This request requires a sandbox token. Create one with POST /api/v2/sandbox and send it in the X-Sandbox-Token header. }
+    ValidationFailed:
+      description: The input was invalid.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ValidationError' }
+    TooManyRequests:
+      description: Too many requests. Wait and try again.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { status: 429, message: Too Many Attempts. }

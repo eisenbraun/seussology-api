@@ -6,13 +6,15 @@ Version 2.0 runs on Laravel 13 and serves every endpoint under `/api/v2`.
 
 ## Setup
 
-Requires PHP 8.3+ (with `pdo_sqlite` for the sandbox), Composer and MySQL.
+Requires PHP 8.3+ (with `pdo_sqlite` for the sandbox), Composer, Node 20+ and MySQL.
 
 ```sh
 composer install
+npm install
 cp .env.example .env        # set DB_* for your MySQL database
 php artisan key:generate
 php artisan migrate:fresh --seed
+npm run build               # or `npm run dev` while working on the frontend
 php artisan serve
 ```
 
@@ -29,6 +31,22 @@ API reads are cached by `App\Support\ApiCache`. Caching is **skipped when `APP_E
 ```sh
 php artisan cache:clear
 ```
+
+## Frontend
+
+The site is built with Blade, [Alpine.js](https://alpinejs.dev) and Tailwind CSS v4 (via Vite). The Blade views are only shells: every page loads its data in the browser from `/api/v2`, through `resources/js/api.js`.
+
+| Page | Shows |
+| --- | --- |
+| `/` | A random book with its cover, characters and quotes, plus the JSON and `fetch()` code for each request |
+| `/books` | All books, with title search and sorting |
+| `/books/{id}` | A book with its stories, characters and quotes |
+| `/stories/{id}` | A story, its book and its quotes |
+| `/docs` | Interactive API docs |
+
+### API docs
+
+`public/openapi.yaml` is the hand-written OpenAPI 3.1 description of the API. `/docs` renders it with [Scalar](https://scalar.com), which shows a JavaScript `fetch` example for every operation and can send test requests. `tests/Feature/OpenApiTest.php` fails if a route is missing from the file, or if a real response doesn't match it, so update the file whenever an endpoint changes.
 
 ## Sandbox (simulated writes)
 
@@ -49,7 +67,7 @@ php artisan sandbox:prune      # delete expired sandboxes (scheduled hourly)
 
 ## Deploying
 
-- Run `php artisan migrate --force` (or `migrate:fresh --seed`), `php artisan sandbox:template` and `php artisan cache:clear` on each deploy.
+- Run `npm ci && npm run build`, `php artisan migrate --force` (or `migrate:fresh --seed`), `php artisan sandbox:template` and `php artisan cache:clear` on each deploy.
 - Run the scheduler (`php artisan schedule:run` every minute) so expired sandboxes are pruned.
 - Sandboxes are files on local disk: run a single app instance with a writable `storage/`. On hosts with an ephemeral disk, sandboxes are lost on restart, which is fine for their purpose.
 
@@ -92,7 +110,7 @@ Read endpoints, all prefixed with `/api/v2`:
 | `/quotes/quiz` | A random quote with four book titles to guess from |
 | `/qotd` | Quote of the day |
 
-Write endpoints (`POST /books`, `PUT`/`PATCH`/`DELETE /books/{id}`, and the same for `/stories`, `/characters` and `/quotes`) need a sandbox token; see [Sandbox](#sandbox-simulated-writes).
+Write endpoints (`POST /books`, `PUT`/`PATCH`/`DELETE /books/{id}`, and the same for `/stories`, `/characters` and `/quotes`) and the `/sandbox` endpoints are listed in the [API docs](/docs).
 
 ## Data
 
