@@ -45,6 +45,15 @@ class BookCharacterSeeder extends Seeder
 
             ['book_id' => 5, 'character_id' => 25],
             ['book_id' => 5, 'character_id' => 1],
+            ['book_id' => 5, 'character_id' => 26],
+
+            ['book_id' => 6, 'character_id' => 27],
+
+            ['book_id' => 7, 'character_id' => 5],
+            ['book_id' => 7, 'character_id' => 6],
+            ['book_id' => 7, 'character_id' => 15],
+            ['book_id' => 7, 'character_id' => 28],
+            ['book_id' => 7, 'character_id' => 29],
 
 
 

@@ -18,7 +18,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 1,
                 'name' => "Marco",
-                'description' => "Marco encounters a plain horse and wagon on the way home from school, but his wild imagination dreams up \"a story that no one can beat.\" Marco uses his imagination once again to explain the type of fish he could catch a McElligot's Pool."
+                'description' => "Marco is known for his outlandish tales, whether it is an excuse for being late for school, what he saw on his way home, or the type of fish he could catch in McElligot's Pool."
             ],
             [
                 'id' => 2,
@@ -32,8 +32,8 @@ class CharacterSeeder extends Seeder
             ],
             [
                 'id' => 4,
-                'name' => "The Mayor and Alderman",
-                'description' => "Two important town leaders and spectators of the parade Marco dreams up, said to be waving red, white, and blue patriotic flags."
+                'name' => "The Mayor and Aldermen",
+                'description' => "The important town leaders who attend the parade Marco dreams up, said to be waving red, white, and blue patriotic flags."
             ],
 
             [
@@ -142,6 +142,26 @@ class CharacterSeeder extends Seeder
                 'name' => "Farmer",
                 'description' => "The skeptic, who informs Marco of the futility of his act and \"wishes,\" believing he \"might as well know it.\" He stays, however, to listen to Marco's long-winded rationale with some degree of awe."
             ],
+            [
+                'id' => 26,
+                'name' => "A THING-A-MA-JIGGER",
+                'description' => "\"A fish that's so big if you know what I mean, that he makes a whale look like a tiny sardine!\""
+            ],
+            [
+                'id' => 27,
+                'name' => "Thidwick",
+                'description' => "Thidwick is a big-hearted moose who lives at lake Winna-Bango and enjoys eating moose-moss. He also believes that a \"host, above all, must be nice to his guest.\""
+            ],
+            [
+                'id' => 28,
+                'name' => "King Derwin's Royal Bell Ringer",
+                'description' => "King Derwin's Royal Bell Ringer lives in the high bell tower and awaits orders by the king to ring the bell, often for holidays."
+            ],
+            [
+                'id' => 29,
+                'name' => "King Derwin's Royal Trumpeter",
+                'description' => "King Derwin's Royal Trumpeter lives in the trumpeter's tower and uses his trumpet to \"blow the alarm\" when there is danger."
+            ]
 
 
 
