@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\RequireSandbox;
+use App\Http\Middleware\UseSandbox;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,6 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Heroku terminates TLS at its router.
         $middleware->trustProxies(at: '*');
+
+        // X-Sandbox-Token routes a request to its private sandbox database.
+        $middleware->api(append: [UseSandbox::class]);
+        $middleware->alias(['sandbox.required' => RequireSandbox::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $isApi = fn (Request $request): bool => $request->is('api/*');

@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Cache;
 
 /**
  * Cache wrapper for API reads. Caching is skipped entirely when the
- * application runs in the local environment so data edits show up immediately.
+ * application runs in the local environment so data edits show up immediately,
+ * and while an API sandbox is active so sandbox data never reaches shared keys.
  */
 class ApiCache
 {
@@ -32,6 +33,6 @@ class ApiCache
 
     public static function enabled(): bool
     {
-        return ! app()->isLocal();
+        return ! app()->isLocal() && ! app(Sandbox::class)->active();
     }
 }

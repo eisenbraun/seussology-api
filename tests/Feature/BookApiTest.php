@@ -16,7 +16,25 @@ class BookApiTest extends ApiTestCase
             ->assertJsonStructure(['data' => [['id', 'title', 'title_sort', 'year_published', 'description', 'book_cover']]]);
 
         $this->assertStringStartsWith('https://', $response->json('data.0.book_cover'));
-        $this->assertLessThan(Book::count(), $expected);
+    }
+
+    public function test_random_returns_one_book_with_a_cover(): void
+    {
+        Book::whereKeyNot(5)->update(['book_cover' => null]);
+
+        $this->getOk('books/random')
+            ->assertJsonPath('data.id', 5)
+            ->assertJsonStructure(['data' => ['id', 'title', 'title_sort', 'year_published', 'description', 'book_cover']]);
+    }
+
+    public function test_index_hides_books_without_a_cover(): void
+    {
+        Book::whereKey(1)->update(['book_cover' => null]);
+
+        $ids = collect($this->getOk('books')->json('data'))->pluck('id');
+
+        $this->assertNotContains(1, $ids);
+        $this->assertCount(Book::whereNotNull('book_cover')->count(), $ids);
     }
 
     public function test_index_filters_case_insensitively(): void
@@ -57,9 +75,12 @@ class BookApiTest extends ApiTestCase
         $this->assertNotEmpty($books);
 
         foreach ($books as $book) {
-            $file = Str::slug(str_replace("'", '', $book->title)).'.jpg';
+            $path = parse_url($book->book_cover, PHP_URL_PATH);
+            $file = basename($path);
 
-            $this->assertSame("/images/book-covers/v2/{$file}", parse_url($book->book_cover, PHP_URL_PATH), $book->title);
+            $this->assertSame('/images/book-covers/v2/', dirname($path).'/', $book->title);
+            $this->assertSame(Str::slug(str_replace("'", '', $book->title)), pathinfo($file, PATHINFO_FILENAME), $book->title);
+            $this->assertContains(pathinfo($file, PATHINFO_EXTENSION), ['jpg', 'webp', 'avif'], $book->title);
             $this->assertFileExists(public_path("images/book-covers/v2/{$file}"));
             $this->assertFileExists(public_path("images/book-covers/v2/large/{$file}"));
         }

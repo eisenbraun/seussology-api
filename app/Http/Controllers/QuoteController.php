@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\QuoteRequest;
 use App\Http\Resources\QuoteResource;
 use App\Models\Book;
 use App\Models\Quote;
+use App\Models\Story;
 use App\Support\ApiCache;
+use App\Support\Sandbox;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -73,6 +76,45 @@ class QuoteController extends Controller
             'answers' => $answers,
             'answer' => $quote->book->title,
         ]);
+    }
+
+    public function store(QuoteRequest $request, Sandbox $sandbox): JsonResponse
+    {
+        $sandbox->ensureCapacity(Quote::class);
+
+        $quote = Quote::create($this->withBook($request->validated()));
+
+        return $this->respond(new QuoteResource($quote->refresh()->load(self::WITH)), 201);
+    }
+
+    public function update(QuoteRequest $request, int $id): JsonResponse
+    {
+        $quote = Quote::findOrFail($id);
+        $quote->update($this->withBook($request->validated()));
+
+        return $this->respond(new QuoteResource($quote->refresh()->load(self::WITH)));
+    }
+
+    public function destroy(int $id): JsonResponse
+    {
+        Quote::findOrFail($id)->delete();
+
+        return $this->deleted($id);
+    }
+
+    /**
+     * A quote's book_id always follows its story.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function withBook(array $data): array
+    {
+        if (isset($data['story_id'])) {
+            $data['book_id'] = Story::findOrFail($data['story_id'])->book_id;
+        }
+
+        return $data;
     }
 
     /**

@@ -14,6 +14,12 @@ class Book extends Model
 
     protected $hidden = ['pivot'];
 
+    /** Sort title for a new book: the title without a leading article. */
+    public static function sortTitle(string $title): string
+    {
+        return preg_replace('/^(the|an|a)\s+/i', '', trim($title));
+    }
+
     protected function casts(): array
     {
         return ['year_published' => 'integer'];

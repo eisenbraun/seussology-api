@@ -16,4 +16,12 @@ abstract class Controller
             'data' => $data,
         ], $status);
     }
+
+    /**
+     * Standard response for a successful DELETE.
+     */
+    protected function deleted(int $id): JsonResponse
+    {
+        return $this->respond(['id' => $id, 'deleted' => true]);
+    }
 }

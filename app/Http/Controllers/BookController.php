@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BookRequest;
 use App\Http\Resources\BookResource;
 use App\Http\Resources\CharacterResource;
 use App\Http\Resources\QuoteResource;
 use App\Http\Resources\StoryResource;
 use App\Models\Book;
 use App\Support\ApiCache;
+use App\Support\Sandbox;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -66,6 +69,47 @@ class BookController extends Controller
         $quotes = ApiCache::remember("books.{$id}.quotes", fn (): Collection => Book::findOrFail($id)->quotes()->with('story:id,title')->get());
 
         return $this->respond(QuoteResource::collection($quotes));
+    }
+
+    public function random(): JsonResponse
+    {
+        $book = Book::whereNotNull('book_cover')->inRandomOrder()->firstOrFail();
+
+        return $this->respond(new BookResource($book));
+    }
+
+    public function store(BookRequest $request, Sandbox $sandbox): JsonResponse
+    {
+        $sandbox->ensureCapacity(Book::class);
+
+        $book = Book::create($request->bookData());
+
+        return $this->respond(new BookResource($book->refresh()), 201);
+    }
+
+    public function update(BookRequest $request, int $id): JsonResponse
+    {
+        $book = Book::findOrFail($id);
+        $book->update($request->bookData());
+
+        return $this->respond(new BookResource($book->refresh()));
+    }
+
+    /**
+     * Delete a book with its stories, quotes and character links.
+     */
+    public function destroy(int $id): JsonResponse
+    {
+        $book = Book::findOrFail($id);
+
+        DB::transaction(function () use ($book): void {
+            $book->quotes()->delete();
+            $book->stories()->delete();
+            $book->characters()->detach();
+            $book->delete();
+        });
+
+        return $this->deleted($id);
     }
 
     /**
