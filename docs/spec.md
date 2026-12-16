@@ -31,11 +31,16 @@ Changes include splitting books into books and stories as some published books c
 - ~~Create a full CRUD API that will simulate making changes to the data~~
     - ~~This feature would be for educational purposes only~~
     - ~~No actual data will be changed to the database~~
-- Bring back version 1 functionality for legacy purposes
-    - Version 1 still needs to be available with its own controllers, tables, migrations and seeders but will not be actively developed
-    - Create migration and seeders based on Version 1 (main branch) with v1 prefix to table names
-        - Characters were never fully implemented in version 1 so the characters table and associated pivot tables can be removed
-    - Version 1 will need a home page, the old one is fine, a link to the Version 1 home page should be added to version 2 home page
+- ~~Bring back version 1 functionality for legacy purposes~~
+    - ~~Version 1 still needs to be available with its own controllers, tables, migrations and seeders but will not be actively developed~~
+    - ~~Create migration and seeders based on Version 1 (main branch) with v1 prefix to table names~~
+        - ~~Characters were never fully implemented in version 1 so the characters table and associated pivot tables can be removed~~
+    - ~~Version 1 will need a home page, the old one is fine, a link to the Version 1 home page should be added to version 2 home page~~
+- Complete character data
+    - Add character names and descriptions for each Dr. Seuss book and story
+    - Add a character_story pivot table
+    - List characters in publication order
+    - For characters that appear in more than one book (e.g. Horton the Elephant) only list the character once. 
    
 ## 3. Tables
 
