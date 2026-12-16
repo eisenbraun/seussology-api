@@ -20,7 +20,7 @@ class BookSeeder extends Seeder
                 'title' => "And to Think That I Saw It on Mulberry Street",
                 'title_sort' => "And to Think That I Saw It on Mulberry Street",
                 'year_published' => 1937,
-                'description' => "Marco watches the sight and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                'description' => "Marco watches the sights and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/and-to-think-that-i-saw-it-on-mulberry-street.jpg"
             ],
             [
@@ -108,7 +108,7 @@ class BookSeeder extends Seeder
                 'title' => "If I Ran the Circus",
                 'title_sort' => "If I Ran the Circus",
                 'year_published' => 1956,
-                'description' => "Behind Mr. Sneelock's ramshackle store, there's an empty lot. Little Morris McGurk is convinced that if he could just clear out the rusty cans, the dead tree, and the old cars, nothing would prevent him from using the lot for the amazing, world-beating, Circus McGurkus.",
+                'description' => "Behind Mr. Sneelock's ramshackle store, there's an empty lot. Little Morris McGurk is convinced that if he could just clear out the rusty cans, the dead tree, and the old cars, nothing would prevent him from using the lot for the amazing, world-beating Circus McGurkus.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/if-i-ran-the-circus.jpg"
             ],
             [
@@ -124,7 +124,7 @@ class BookSeeder extends Seeder
                 'title' => "How the Grinch Stole Christmas!",
                 'title_sort' => "How the Grinch Stole Christmas!",
                 'year_published' => 1957,
-                'description' => "The Grinch, a bitter, cave-dwelling creature tries to steal everything related to Christmas by impersonating Santa Claus.",
+                'description' => "The Grinch, a bitter, cave-dwelling creature, tries to steal everything related to Christmas by impersonating Santa Claus.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/how-the-grinch-stole-christmas.jpg"
             ],
             [
@@ -140,7 +140,7 @@ class BookSeeder extends Seeder
                 'title' => "The Cat in the Hat Comes Back",
                 'title_sort' => "Cat in the Hat Comes Back",
                 'year_published' => 1958,
-                'description' => "The Cat in the Hat returns and while he leaves Thing One and Thing Two at home, he does bring along Little Cat A nested inside his hat. Little Cat A doffs his hat to reveal Little Cat B, who in turn reveals C, and so on down to the microscopic Little Cat Z. Together they try to get rid of a pink ring that has spread from the bathtub to the dress, to the wall, into some shoes, and finally out onto the snow where they work to get rid of it.",
+                'description' => "The Cat in the Hat returns, and while he leaves Thing One and Thing Two at home, he does bring along Little Cat A nested inside his hat. Little Cat A doffs his hat to reveal Little Cat B, who in turn reveals C, and so on down to the microscopic Little Cat Z. Together they try to get rid of a pink ring that has spread from the bathtub to the dress, to the wall, into some shoes, and finally out onto the snow where they work to get rid of it.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/the-cat-in-the-hat-comes-back.jpg"
             ],
             [
@@ -156,7 +156,7 @@ class BookSeeder extends Seeder
                 'title' => "One Fish Two Fish Red Fish Blue Fish",
                 'title_sort' => "One Fish Two Fish Red Fish Blue Fish",
                 'year_published' => 1960,
-                'description' => "A simple rhyming book for learner readers, that has a freewheeling plot about a boy and a girl, and the many amazing creatures they have for friends and pets.",
+                'description' => "A simple rhyming book for learner readers that has a free-wheeling plot about a boy and a girl, and the many amazing creatures they have for friends and pets.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/one-fish-two-fish-red-fish-blue-fish.jpg"
             ],
             [
@@ -164,7 +164,7 @@ class BookSeeder extends Seeder
                 'title' => "Green Eggs and Ham",
                 'title_sort' => "Green Eggs and Ham",
                 'year_published' => 1960,
-                'description' => "Sam-I-am consistently pesters an unnamed character (who is also the narrator) to try green eggs and ham. ",
+                'description' => "Sam-I-Am consistently pesters an unnamed character (who is also the narrator) to try green eggs and ham. ",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/green-eggs-and-ham.jpg"
             ],
             [
@@ -180,7 +180,7 @@ class BookSeeder extends Seeder
                 'title' => "Dr. Seuss's Sleep Book",
                 'title_sort' => "Sleep Book",
                 'year_published' => 1962,
-                'description' => "A small bug yawn spreads contagiously and though various creatures, including the Foona Lagoona Baboona, the Collapsable Frink, the Chippendale Mupp, The Offt, and the Krandles.",
+                'description' => "A small bug yawn spreads contagiously through various creatures, including the Foona Lagoona Baboona, the Collapsable Frink, the Chippendale Mupp, The Offt, and the Krandles.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/dr-seusss-sleep-book.jpg"
             ],
             [
@@ -196,7 +196,7 @@ class BookSeeder extends Seeder
                 'title' => "Hop on Pop",
                 'title_sort' => "Hop on Pop",
                 'year_published' => 1963,
-                'description' => "Hop on Pop provides simple rhymes to help beginner reading, such as a character named Pat who sits on a hat, a cat, a bat and must not sit on that (which is a cactus).",
+                'description' => "Hop on Pop provides simple rhymes to help beginner readers, such as a character named Pat who sits on a hat, a cat, a bat and must not sit on that (which is a cactus).",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/hop-on-pop.jpg"
             ],
             [
@@ -204,7 +204,7 @@ class BookSeeder extends Seeder
                 'title' => "Fox in Socks",
                 'title_sort' => "Fox in Socks",
                 'year_published' => 1965,
-                'description' => "Mr. Fox challenges Mr. Knox with rhyming tongue-twisters, which begins to get on Knox's nerves.",
+                'description' => "Mr. Fox challenges Mr. Knox with rhyming tongue-twisters, which begin to get on Knox's nerves.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/fox-in-socks.jpg"
             ],
             [
@@ -300,7 +300,7 @@ class BookSeeder extends Seeder
                 'title' => "Oh Say Can You Say?",
                 'title_sort' => "Oh Say Can You Say?",
                 'year_published' => 1979,
-                'description' => "A collection of 25 tongue-twisters such as \"Oh my brothers! Oh my sisters! These are Terrible Tongue Twisters!\"",
+                'description' => "A collection of 25 tongue-twisters such as \"Oh my brothers! Oh, my sisters! These are Terrible Tongue Twisters!\"",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/oh-say-can-you-say.jpg"
             ],
             [
@@ -308,7 +308,7 @@ class BookSeeder extends Seeder
                 'title' => "Hunches in Bunches",
                 'title_sort' => "Hunches in Bunches",
                 'year_published' => 1982,
-                'description' => "A boy is approached by numerous strange creatures with enormous gloved hats on their heads. Each \"hunch\" points out a different possible course of action with some even contradicting themselves.",
+                'description' => "A boy is approached by numerous strange creatures with enormous gloved hats on their heads. Each \"hunch\" points out a different possible course of action, with some even contradicting themselves.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/hunches-in-bunches.jpg"
             ],
             [
@@ -340,7 +340,7 @@ class BookSeeder extends Seeder
                 'title' => "Daisy-Head Mayzie",
                 'title_sort' => "Daisy-Head Mayzie",
                 'year_published' => 1995,
-                'description' => "The book is about a schoolgirl named Mayzie who one day suddenly sprouts a bright yellow daisy from her head. This makes her famous and she starts to miss her normal life.",
+                'description' => "The book is about a schoolgirl named Mayzie who one day suddenly sprouts a bright yellow daisy from her head. This makes her famous, and she starts to miss her normal life.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/daisy-head-mayzie.webp"
             ],
             [

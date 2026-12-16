@@ -40,22 +40,22 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 5,
                 'name' => "Bartholomew Cubbins",
-                'description' => "Bartholomew Cubbins lived in the Kingdom of Didd and owned perhaps the oldest and plainest hat in the whole kingdom. He served as the King Derwin's page boy and \"if it hadn't been for Bartholomew Cubbins, that King and that Sky would have wrecked that little Kingdom.\""
+                'description' => "Bartholomew Cubbins lived in the Kingdom of Didd and owned perhaps the oldest and plainest hat in the whole kingdom. He served as King Derwin's page boy and \"if it hadn't been for Bartholomew Cubbins, that King and that Sky would have wrecked that little Kingdom.\""
             ],
             [
                 'id' => 6,
                 'name' => "King Derwin",
-                'description' => "King Derwin was the King for the Kingdom of Didd. He was easy to anger and often made rash and dangerous decisions."
+                'description' => "King Derwin was the King of the Kingdom of Didd. He was easy to anger and often made rash and dangerous decisions."
             ],
             [
                 'id' => 7,
                 'name' => "Captain of the King's Own Guards",
-                'description' => "The Captain of the King's Own Guards had a sworn duty to protect King Derwin and shouted to the people when king approached. During the day the Oobleck fell, he ignored Bartholomew's warnings and attempted to eat some. \"[H]is mouth was glued tight shut with Oobleck. He tried to speak but no words came out.\""
+                'description' => "The Captain of the King's Own Guards had a sworn duty to protect King Derwin and shouted to the people when the king approached. During the day the Oobleck fell, he ignored Bartholomew's warnings and attempted to eat some. \"[H]is mouth was glued tight shut with Oobleck. He tried to speak, but no words came out.\""
             ],
             [
                 'id' => 8,
                 'name' => "Sir Alaric",
-                'description' => "Sir Alaric was the Kepper of the King's Records for the Kingdom of Didd. \"He wore in his belt, instead of a sword, a long silver ruler.\""
+                'description' => "Sir Alaric was the Keeper of the King's Records for the Kingdom of Didd. \"He wore in his belt, instead of a sword, a long silver ruler.\""
             ],
             [
                 'id' => 9,
@@ -65,7 +65,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 10,
                 'name' => "Nadd",
-                'description' => "Nadd was a old, old man who knew about everything in the Kingdom of Didd."
+                'description' => "Nadd was an old, old man who knew about everything in the Kingdom of Didd."
             ],
             [
                 'id' => 11,
@@ -80,7 +80,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 13,
                 'name' => "Grand Duke Wilfred",
-                'description' => "The Grand Duke Wilfred, the newphew of King Derwin, was a very proud and spoiled little boy."
+                'description' => "The Grand Duke Wilfred, the nephew of King Derwin, was a very proud and spoiled little boy."
             ],
             [
                 'id' => 14,
@@ -100,12 +100,12 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 17,
                 'name' => "King Birtram",
-                'description' => "King Birtram was the king for the Kingdom of Binn. \"When he worked, he really worked... but when he played, he really PLAYED.\""
+                'description' => "King Birtram was the king of the Kingdom of Binn. \"When he worked, he really worked... but when he played, he really PLAYED.\""
             ],
             [
                 'id' => 18,
                 'name' => "Eric",
-                'description' => "Eric lived in the Kingdom of Binn and served as the page boy for the King Birtram."
+                'description' => "Eric lived in the Kingdom of Binn and served as the page boy for King Birtram."
             ],
             [
                 'id' => 19,
@@ -120,7 +120,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 21,
                 'name' => "Patrol Cats",
-                'description' => "Patrol Cats were \"the largest and the smartest cats in all the world\" They were trained by King Birtram to chase the Nizzards away."
+                'description' => "Patrol Cats were \"the largest and the smartest cats in all the world\". They were trained by King Birtram to chase the Nizzards away."
             ],
             [
                 'id' => 22,
@@ -150,12 +150,12 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 27,
                 'name' => "A THING-A-MA-JIGGER",
-                'description' => "\"A fish that's so big if you know what I mean, that he makes a whale look like a tiny sardine!\""
+                'description' => "\"A fish that's so big, if you know what I mean, that he makes a whale look like a tiny sardine!\""
             ],
             [
                 'id' => 28,
                 'name' => "Thidwick",
-                'description' => "Thidwick is a big-hearted moose who lives at lake Winna-Bango and enjoys eating moose-moss. He also believes that a \"host, above all, must be nice to his guest.\""
+                'description' => "Thidwick is a big-hearted moose who lives at Lake Winna-Bango and enjoys eating moose-moss. He also believes that a \"host, above all, must be nice to his guest.\""
             ],
             [
                 'id' => 29,
@@ -165,7 +165,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 30,
                 'name' => "King Derwin's Royal Bell Ringer",
-                'description' => "King Derwin's Royal Bell Ringer lives in the high bell tower and awaits orders by the king to ring the bell, often for holidays."
+                'description' => "King Derwin's Royal Bell Ringer lives in the high bell tower and awaits orders from the king to ring the bell, often for holidays."
             ],
             [
                 'id' => 31,
@@ -180,12 +180,12 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 33,
                 'name' => "Peter T. Hooper",
-                'description' => "Peter T. Hooper is a boy who decides that ordinary hens' eggs aren't good enough. He travels far and wide collecting the eggs of rare birds to make a dish of scrambled eggs like no one has ever made."
+                'description' => "Peter T. Hooper is a boy who decides that ordinary hens' eggs aren't good enough. He travels far and wide collecting the eggs of rare birds to make a dish of scrambled eggs as no one has ever made."
             ],
             [
                 'id' => 34,
                 'name' => "The Whos",
-                'description' => "The Whos are tiny people who live in Who-ville. In Horton Hears a Who! their town sits on a speck of dust that only Horton can hear. In How the Grinch Stole Christmas! they celebrate Christmas together even after the Grinch takes their presents."
+                'description' => "The Whos are tiny people who live in Who-ville. In Horton Hears a Who!, their town sits on a speck of dust that only Horton can hear. In How the Grinch Stole Christmas! they celebrate Christmas together even after the Grinch takes their presents."
             ],
             [
                 'id' => 35,
@@ -230,7 +230,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 43,
                 'name' => "The Cat in the Hat",
-                'description' => "The Cat in the Hat is a tall cat in a red-and-white striped hat and a bow tie. He turns up on a rainy day when Sally and her brother are home alone, turns the house upside down with his tricks, and cleans it all up before their mother comes home. He returns with Little Cats A to Z, teaches a young cat to read in I Can Read with My Eyes Shut!, and tells the story of Daisy-Head Mayzie."
+                'description' => "The Cat in the Hat is tall in a red-and-white striped hat and a bow tie. He turns up on a rainy day when Sally and her brother are home alone, turns the house upside down with his tricks, and cleans it all up before their mother comes home. He returns with Little Cats A to Z, teaches a young cat to read in I Can Read with My Eyes Shut!, and tells the story of Daisy-Head Mayzie."
             ],
             [
                 'id' => 44,
@@ -420,17 +420,17 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 81,
                 'name' => "One-Wheeler Wubble Chap",
-                'description' => "A chap who convinces the traveler to go to the City of Solla Sollew with him in his camel pulled one-wheeler wubble."
+                'description' => "A chap who convinces the traveler to go to the City of Solla Sollew with him in his camel-pulled one-wheeler wubble."
             ],
             [
                 'id' => 82,
                 'name' => "Butch Meyers",
-                'description' => "Butch Meyers is a Bus Line drive who \"ran over four nails and has punctured all tires\"."
+                'description' => "Butch Meyers is a Bus Line driver who \"ran over four nails and has punctured all tires\"."
             ],
             [
                 'id' => 83,
                 'name' => "Horace P. Sweet",
-                'description' => "Horace P. Sweet is the Bus Line President who issued a notice that 4:42 bus could not go to Solla Sollew."
+                'description' => "Horace P. Sweet is the Bus Line President who issued a notice that the 4:42 bus could not go to Solla Sollew."
             ],
             [
                 'id' => 84,
@@ -505,7 +505,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 98,
                 'name' => "Ali Sard",
-                'description' => "Ali Sard has to mow the fast-growing grass in his uncle's back yard, one of the people less lucky than you."
+                'description' => "Ali Sard has to mow the fast-growing grass in his uncle's backyard, one of the people less lucky than you."
             ],
             [
                 'id' => 99,
@@ -590,7 +590,7 @@ class CharacterSeeder extends Seeder
             [
                 'id' => 115,
                 'name' => "The Bear",
-                'description' => "A bear who threatens the Rabbit, and is outwitted by him."
+                'description' => "A bear who threatens the Rabbit and is outwitted by him."
             ],
             [
                 'id' => 116,
@@ -709,7 +709,7 @@ class CharacterSeeder extends Seeder
             // [
             //     'id' => 25,
             //     'name' => "King Derwin's Royal Cook",
-            //     'description' => "King Derwin's Royal Cook works in the royal kitchen to prepare food for the King. During the day the Oobleck fell, he became trapped in the kitchen and \"stuck to three stew pots, a tea cup and a cat!\""
+            //     'description' => "King Derwin's Royal Cook works in the royal kitchen to prepare food for the King. During the day the Oobleck fell, he became trapped in the kitchen and \"stuck to three stew pots, a teacup and a cat!\""
             // ],
             // [
             //     'id' => 26,
