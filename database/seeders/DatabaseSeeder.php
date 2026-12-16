@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             BookSeeder::class,
             StorySeeder::class,
             CharacterSeeder::class,
+            CharacterStorySeeder::class,
             BookCharacterSeeder::class,
             QuoteSeeder::class,
         ]);

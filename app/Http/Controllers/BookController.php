@@ -104,6 +104,7 @@ class BookController extends Controller
 
         DB::transaction(function () use ($book): void {
             $book->quotes()->delete();
+            DB::table('character_story')->whereIn('story_id', $book->stories()->select('id'))->delete();
             $book->stories()->delete();
             $book->characters()->detach();
             $book->delete();

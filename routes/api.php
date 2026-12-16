@@ -29,6 +29,7 @@ Route::controller(BookController::class)->prefix('books')->group(function () {
 Route::controller(StoryController::class)->prefix('stories')->group(function () {
     Route::get('/', 'index');
     Route::get('/{id}', 'show')->whereNumber('id');
+    Route::get('/{id}/characters', 'characters')->whereNumber('id');
     Route::get('/{id}/quotes', 'quotes')->whereNumber('id');
 });
 
@@ -36,6 +37,7 @@ Route::controller(CharacterController::class)->prefix('characters')->group(funct
     Route::get('/', 'index');
     Route::get('/{id}', 'show')->whereNumber('id');
     Route::get('/{id}/books', 'books')->whereNumber('id');
+    Route::get('/{id}/stories', 'stories')->whereNumber('id');
 });
 
 Route::get('/qotd', [QuoteController::class, 'qotd']);

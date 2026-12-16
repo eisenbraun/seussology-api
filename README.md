@@ -100,10 +100,12 @@ Read endpoints, all prefixed with `/api/v2`:
 | `/books/{id}/quotes` | Quotes from a book |
 | `/stories` | All stories, with their book |
 | `/stories/{id}` | A single story, with its book |
+| `/stories/{id}/characters` | Characters in a story |
 | `/stories/{id}/quotes` | Quotes from a story |
-| `/characters` | All characters |
+| `/characters` | All characters, in order of first appearance |
 | `/characters/{id}` | A single character |
 | `/characters/{id}/books` | Books a character appears in |
+| `/characters/{id}/stories` | Stories a character appears in, with their book |
 | `/quotes` | All quotes, with their book and story. Filter with `text` |
 | `/quotes/{id}` | A single quote |
 | `/quotes/random/{limit}` | `limit` random quotes (1–50) |
@@ -135,5 +137,6 @@ Seed data lives in `database/seeders`, one seeder per table.
 
 - **Books** are published editions only (42), numbered by publication year. A collection such as *The Sneetches and Other Stories* is one book.
 - **Stories** are the works inside the books (55). Most books contain one story; collections contain several.
+- **Characters** (119) are numbered in order of their first appearance in a published book, and listed once even when they appear in several stories (e.g. Horton, the Whos, the Cat in the Hat). `CharacterStorySeeder` links them to stories; `BookCharacterSeeder` derives the book links from those.
 - **Quotes** link to both the story they come from and that story's book.
 - **Covers** for v2 live in `public/images/book-covers/v2/` (and `v2/large/`), named by the slug of the book title with apostrophes removed, e.g. `the-kings-stilts.jpg`. The numbered files in `book-covers/` are kept unchanged for v1.

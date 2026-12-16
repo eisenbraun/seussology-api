@@ -14,6 +14,8 @@ class CharacterRequest extends ApiRequest
             'description' => [$this->presence(), 'string', 'max:5000'],
             'book_ids' => ['sometimes', 'array', 'max:100'],
             'book_ids.*' => ['integer', 'distinct', 'exists:books,id'],
+            'story_ids' => ['sometimes', 'array', 'max:100'],
+            'story_ids.*' => ['integer', 'distinct', 'exists:stories,id'],
         ];
     }
 }

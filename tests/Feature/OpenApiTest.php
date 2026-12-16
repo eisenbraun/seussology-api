@@ -95,8 +95,8 @@ class OpenApiTest extends ApiTestCase
         $requests = [
             '/books', '/books?sort=-year_published', '/books/random', '/books/20', '/books/20/stories',
             '/books/1/characters', '/books/20/quotes', '/books/9999', '/books?sort=nope',
-            '/stories', '/stories/23', '/stories/23/quotes', '/stories/9999',
-            '/characters', '/characters/1', '/characters/1/books', '/characters/9999',
+            '/stories', '/stories/23', '/stories/23/characters', '/stories/23/quotes', '/stories/9999',
+            '/characters', '/characters/1', '/characters/1/books', '/characters/1/stories', '/characters/9999/stories', '/characters/9999',
             '/quotes', '/quotes?text=thinks', '/quotes/1', '/quotes/random/3', '/quotes/random/99',
             '/quotes/quiz', '/qotd',
         ];
@@ -138,7 +138,7 @@ class OpenApiTest extends ApiTestCase
             $write('PATCH', '/quotes/1', ['text' => 'Q2']);
             $write('POST', '/characters', ['name' => 'C', 'description' => 'D', 'book_ids' => [1]]);
             $write('PUT', '/characters/1', ['name' => 'C', 'description' => 'D']);
-            $write('PATCH', '/characters/1', ['name' => 'C2']);
+            $write('PATCH', '/characters/1', ['name' => 'C2', 'story_ids' => [1, 5]]);
             $write('DELETE', '/quotes/2');
             $write('DELETE', '/characters/2');
             $write('DELETE', '/stories/2');

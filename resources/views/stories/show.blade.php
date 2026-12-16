@@ -21,6 +21,18 @@
             </p>
             <p class="mt-4 text-lg text-stone-700" x-text="story.description"></p>
 
+            <section x-show="characters.length" class="mt-8">
+                <h2 class="text-xl font-bold">Characters</h2>
+                <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+                    <template x-for="character in characters" :key="character.id">
+                        <li class="rounded-lg border border-stone-200 bg-white p-4">
+                            <p class="font-semibold" x-text="character.name"></p>
+                            <p class="mt-1 text-sm text-stone-600" x-text="character.description"></p>
+                        </li>
+                    </template>
+                </ul>
+            </section>
+
             <section class="mt-8">
                 <h2 class="text-xl font-bold">Quotes</h2>
                 <ul x-show="quotes.length" class="mt-3 space-y-3">

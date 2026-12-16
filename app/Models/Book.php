@@ -27,7 +27,7 @@ class Book extends Model
 
     public function characters(): BelongsToMany
     {
-        return $this->belongsToMany(Character::class);
+        return $this->belongsToMany(Character::class)->orderBy('characters.id');
     }
 
     public function quotes(): HasMany

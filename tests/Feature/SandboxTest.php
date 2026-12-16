@@ -180,6 +180,32 @@ class SandboxTest extends ApiTestCase
             ->assertJsonStructure(['errors' => ['book_ids.0']]);
     }
 
+    public function test_characters_link_to_stories_and_their_books(): void
+    {
+        $token = $this->createSandbox();
+
+        $character = $this->inSandbox($token, 'POST', 'characters', [
+            'name' => 'Test Character',
+            'description' => 'Appears in two stories.',
+            'story_ids' => [22, 13],
+        ])->assertCreated()->json('data');
+
+        $stories = $this->inSandbox($token, 'GET', "characters/{$character['id']}/stories")->json('data');
+        $this->assertEqualsCanonicalizing([13, 22], array_column($stories, 'id'));
+        $books = $this->inSandbox($token, 'GET', "characters/{$character['id']}/books")->json('data');
+        $this->assertEqualsCanonicalizing([10, 20], array_column($books, 'id'));
+
+        // Deleting a story removes its character links.
+        $this->inSandbox($token, 'DELETE', 'stories/22')->assertOk();
+        $this->assertSame([13], array_column($this->inSandbox($token, 'GET', "characters/{$character['id']}/stories")->json('data'), 'id'));
+
+        $this->inSandbox($token, 'POST', 'characters', ['name' => 'X', 'description' => 'Y', 'story_ids' => [9999]])
+            ->assertUnprocessable()
+            ->assertJsonStructure(['errors' => ['story_ids.0']]);
+
+        $this->getJson("/api/v2/characters/{$character['id']}")->assertNotFound();
+    }
+
     public function test_validation_errors_use_the_api_envelope(): void
     {
         $token = $this->createSandbox();

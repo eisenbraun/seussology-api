@@ -15,6 +15,11 @@ class Character extends Model
 
     public function books(): BelongsToMany
     {
-        return $this->belongsToMany(Book::class);
+        return $this->belongsToMany(Book::class)->orderBy('books.id');
+    }
+
+    public function stories(): BelongsToMany
+    {
+        return $this->belongsToMany(Story::class)->orderBy('stories.book_id')->orderBy('stories.id');
     }
 }

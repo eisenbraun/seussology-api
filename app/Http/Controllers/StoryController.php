@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoryRequest;
+use App\Http\Resources\CharacterResource;
 use App\Http\Resources\QuoteResource;
 use App\Http\Resources\StoryResource;
 use App\Models\Story;
@@ -35,6 +36,13 @@ class StoryController extends Controller
         return $this->respond(QuoteResource::collection($quotes));
     }
 
+    public function characters(int $id): JsonResponse
+    {
+        $characters = ApiCache::remember("stories.{$id}.characters", fn (): Collection => Story::findOrFail($id)->characters);
+
+        return $this->respond(CharacterResource::collection($characters));
+    }
+
     public function store(StoryRequest $request, Sandbox $sandbox): JsonResponse
     {
         $sandbox->ensureCapacity(Story::class);
@@ -45,7 +53,8 @@ class StoryController extends Controller
     }
 
     /**
-     * Update a story. Moving it to another book moves its quotes too.
+     * Update a story. Moving it to another book moves its quotes too, and links
+     * its characters to the new book.
      */
     public function update(StoryRequest $request, int $id): JsonResponse
     {
@@ -56,6 +65,7 @@ class StoryController extends Controller
 
             if ($story->wasChanged('book_id')) {
                 $story->quotes()->update(['book_id' => $story->book_id]);
+                $story->book->characters()->syncWithoutDetaching($story->characters()->pluck('characters.id'));
             }
         });
 
@@ -63,7 +73,7 @@ class StoryController extends Controller
     }
 
     /**
-     * Delete a story with its quotes.
+     * Delete a story with its quotes and character links.
      */
     public function destroy(int $id): JsonResponse
     {
@@ -71,6 +81,7 @@ class StoryController extends Controller
 
         DB::transaction(function () use ($story): void {
             $story->quotes()->delete();
+            $story->characters()->detach();
             $story->delete();
         });
 

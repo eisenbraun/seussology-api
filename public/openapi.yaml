@@ -304,6 +304,19 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /stories/{id}/characters:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Stories]
+      operationId: listStoryCharacters
+      summary: List the characters in a story
+      description: In order of their first appearance in a published book.
+      responses:
+        '200': { $ref: '#/components/responses/CharacterList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /stories/{id}/quotes:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -328,7 +341,7 @@ paths:
       tags: [Characters]
       operationId: createCharacter
       summary: Create a character
-      description: Sandbox only. `book_ids` links the character to books.
+      description: Sandbox only. `story_ids` links the character to stories, and to those stories' books. `book_ids` links it to books directly.
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/CharacterInput' }
       responses:
@@ -353,7 +366,7 @@ paths:
       tags: [Characters]
       operationId: replaceCharacter
       summary: Replace a character
-      description: Sandbox only. When `book_ids` is sent, it replaces the character's book links.
+      description: Sandbox only. When `book_ids` or `story_ids` is sent, it replaces the character's book or story links. Story links also link the character to the stories' books.
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/CharacterInput' }
       responses:
@@ -367,7 +380,7 @@ paths:
       tags: [Characters]
       operationId: updateCharacter
       summary: Update a character
-      description: Sandbox only. When `book_ids` is sent, it replaces the character's book links.
+      description: Sandbox only. When `book_ids` or `story_ids` is sent, it replaces the character's book or story links. Story links also link the character to the stories' books.
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/CharacterPatch' }
       responses:
@@ -399,6 +412,19 @@ paths:
       summary: List the books a character appears in
       responses:
         '200': { $ref: '#/components/responses/BookList' }
+        '401': { $ref: '#/components/responses/InvalidSandboxToken' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /characters/{id}/stories:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Characters]
+      operationId: listCharacterStories
+      summary: List the stories a character appears in
+      description: Each story includes its book.
+      responses:
+        '200': { $ref: '#/components/responses/StoryList' }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -762,6 +788,11 @@ components:
           maxItems: 100
           items: { type: integer }
           example: [19]
+        story_ids:
+          type: array
+          maxItems: 100
+          items: { type: integer }
+          example: [21]
 
     CharacterPatch:
       type: object
@@ -769,6 +800,10 @@ components:
         name: { type: string, maxLength: 255 }
         description: { type: string, maxLength: 5000 }
         book_ids:
+          type: array
+          maxItems: 100
+          items: { type: integer }
+        story_ids:
           type: array
           maxItems: 100
           items: { type: integer }
