@@ -2,7 +2,7 @@
 
 The Seussology API is a RESTful web service to obtain information about books written by Theodore Geisel, better known as Dr. Seuss.
 
-Version 2.0 runs on Laravel 13 and serves every endpoint under `/api/v2`.
+Version 2.0 runs on Laravel 13 and serves every endpoint under `/api/v2`. [Version 1](#version-1) is still served at its original paths.
 
 ## Setup
 
@@ -111,6 +111,23 @@ Read endpoints, all prefixed with `/api/v2`:
 | `/qotd` | Quote of the day |
 
 Write endpoints (`POST /books`, `PUT`/`PATCH`/`DELETE /books/{id}`, and the same for `/stories`, `/characters` and `/quotes`) and the `/sandbox` endpoints are listed in the [API docs](/docs).
+
+## Version 1
+
+The original v1 API is kept for existing clients, separate from v2. It has its own routes (`routes/api_v1.php`), controllers (`App\Http\Controllers\V1`), models (`App\Models\V1`), tables (`v1_books`, `v1_quotes`, `v1_characters`, `v1_book_character`) and seeders (`database/seeders/V1`, a frozen copy of the v1 data). Changes to v2 don't affect it.
+
+- **Paths:** the original `/api/books`, `/api/quotes`, … and the same under `/api/v1/...`. Its docs page is at `/v1`.
+- **Responses:** plain JSON with no envelope, and v1's fields: books have `image` and a string `year_published`; quotes are `{ id, text, book: { id, title } }`. v1 lists individual stories as books (55 entries; 41 with an image appear in `/api/books`).
+- **Bug fixes compared with the original v1:**
+  - filtered results are arrays, not index-keyed objects;
+  - `/books` filters must all match, and only `title`, `title_sort`, `year_published`, `description` and `image` filter;
+  - `sort=-column` sorts descending;
+  - `/quotes?text=` also finds matches at the start of a quote;
+  - missing characters return 404 instead of an empty 200 or a 500;
+  - `/quotes/random/{limit}` needs a number and returns at most 50.
+- **Errors** use the same JSON body as v2: `{ "status": 404, "message": "Resource not found" }`.
+- **Cache keys** start with `v1.`, so v1 and v2 never read each other's cached data.
+- The sandbox and write endpoints are v2 only.
 
 ## Data
 

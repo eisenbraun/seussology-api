@@ -41,6 +41,7 @@
         <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-stone-500">
             API by <a href="https://michaeleisenbraun.com/" class="underline hover:text-stone-900" target="_blank" rel="noopener">Michael Eisenbraun</a>.
             This site is not endorsed by or affiliated with Penguin Random House.
+            Still using the original API? See <a href="{{ route('v1.home') }}" class="underline hover:text-stone-900">version 1</a>.
         </div>
     </footer>
 </body>

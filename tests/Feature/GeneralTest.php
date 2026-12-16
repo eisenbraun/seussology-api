@@ -8,11 +8,6 @@ use Tests\TestCase;
 
 class GeneralTest extends TestCase
 {
-    public function test_unversioned_api_paths_are_gone(): void
-    {
-        $this->getJson('/api/books')->assertNotFound()->assertJsonPath('status', 404);
-    }
-
     public function test_cache_is_bypassed_in_local_environment(): void
     {
         $this->app['env'] = 'local';

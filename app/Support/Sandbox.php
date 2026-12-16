@@ -25,7 +25,7 @@ class Sandbox
 
     public const CONNECTION = 'sandbox';
 
-    private const TEMPLATE_CONNECTION = 'sandbox_template';
+    public const TEMPLATE_CONNECTION = 'sandbox_template';
 
     private ?string $token = null;
 

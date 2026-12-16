@@ -7,6 +7,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
@@ -17,6 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v2',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function (): void {
+            // v1, independent of v2: its original paths, plus an /api/v1 alias.
+            Route::prefix('api')->name('v1.')->group(base_path('routes/api_v1.php'));
+            Route::prefix('api/v1')->name('v1.alias.')->group(base_path('routes/api_v1.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // Heroku terminates TLS at its router.

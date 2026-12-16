@@ -12,3 +12,4 @@ Route::view('/books', 'books.index')->name('books.index');
 Route::get('/books/{id}', fn (int $id) => view('books.show', ['id' => $id]))->whereNumber('id')->name('books.show');
 Route::get('/stories/{id}', fn (int $id) => view('stories.show', ['id' => $id]))->whereNumber('id')->name('stories.show');
 Route::view('/docs', 'docs')->name('docs');
+Route::view('/v1', 'v1.home')->name('v1.home');

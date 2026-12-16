@@ -33,6 +33,12 @@ class WebPagesTest extends TestCase
         $this->assertFileExists(public_path('openapi.yaml'));
     }
 
+    public function test_v1_page_documents_the_original_paths(): void
+    {
+        $this->get('/v1')->assertOk()->assertSee('href="/api/books"', false);
+        $this->get('/')->assertSee('href="'.url('/v1').'"', false);
+    }
+
     public function test_non_numeric_ids_are_not_found(): void
     {
         $this->get('/books/abc')->assertNotFound();
