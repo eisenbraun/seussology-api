@@ -6,17 +6,17 @@ Version 2.0 runs on Laravel 13 and serves every endpoint under `/api/v2`. [Versi
 
 ## Setup
 
-Requires PHP 8.3+ (with `pdo_sqlite` for the sandbox), Composer, Node 20+ and MySQL.
+Requires PHP 8.3+ (with `pdo_sqlite` for the sandbox), Composer and MySQL. Node 20+ is only needed to change the frontend: the built CSS and JavaScript are committed in `public/build`.
 
 ```sh
 composer install
-npm install
 cp .env.example .env        # set DB_* for your MySQL database
 php artisan key:generate
 php artisan migrate:fresh --seed
-npm run build               # or `npm run dev` while working on the frontend
 php artisan serve
 ```
+
+To work on the frontend, run `npm install`, then `npm run dev` while editing. Before committing, run `npm run build` and commit `public/build` with your changes.
 
 Run the tests (SQLite in memory, no MySQL needed):
 
@@ -67,7 +67,8 @@ php artisan sandbox:prune      # delete expired sandboxes (scheduled hourly)
 
 ## Deploying
 
-- Run `npm ci && npm run build`, `php artisan migrate --force` (or `migrate:fresh --seed`), `php artisan sandbox:template` and `php artisan cache:clear` on each deploy.
+- The server needs no Node or npm: the frontend is prebuilt in `public/build`. After changing anything in `resources/css`, `resources/js`, `resources/views` or `vite.config.js`, run `npm run build` locally and commit `public/build` with the change. Never deploy `public/hot` (it only exists while `npm run dev` is running, and is ignored by git).
+- Run `composer install --no-dev`, `php artisan migrate --force` (or `migrate:fresh --seed`), `php artisan sandbox:template` and `php artisan cache:clear` on each deploy.
 - Run the scheduler (`php artisan schedule:run` every minute) so expired sandboxes are pruned.
 - Sandboxes are files on local disk: run a single app instance with a writable `storage/`. On hosts with an ephemeral disk, sandboxes are lost on restart, which is fine for their purpose.
 
