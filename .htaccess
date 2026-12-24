@@ -1,0 +1,17 @@
+# Serves the app from public/ when the web server's document root is the project folder.
+# Requests are rewritten internally, so URLs stay the same (/api/v2/books, not /public/api/v2/books).
+# public/.htaccess then routes them to Laravel.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Send everything not already in public/ to public/
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+# If mod_rewrite is unavailable, never serve project files such as .env directly
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+
+Options -Indexes
