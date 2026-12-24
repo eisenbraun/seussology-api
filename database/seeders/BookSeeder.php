@@ -350,6 +350,14 @@ class BookSeeder extends Seeder
                 'year_published' => 2011,
                 'description' => "A collection of seven stories first published in magazines in the 1950s: The Bippolo Seed, The Rabbit, the Bear, and the Zinniga-Zanniga, Gustav, the Goldfish, Tadd and Todd, Steak for Supper, The Strange Shirt Spot and The Great Henry McBride.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/the-bippolo-seed-and-other-lost-stories.avif"
+            ],
+            [
+                'id' => 43,
+                'title' => "Horton and the Kwuggerbug and More Lost Stories",
+                'title_sort' => "Horton and the Kwuggerbug and More Lost Stories",
+                'year_published' => 2014,
+                'description' => "A collection of four stories first published in Redbook magazine in the 1950s: Horton and the Kwuggerbug, Marco Comes Late, How Officer Pat Saved the Whole Town and The Hoobub and the Grinch.",
+                'book_cover' => 'https://seussology.info/images/book-covers/v2/horton-and-the-kwuggerbug-and-more-lost-stories.jpg'
             ]
         ];
     }

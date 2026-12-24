@@ -344,6 +344,30 @@ class StorySeeder extends Seeder
                 'title' => "The Great Henry McBride",
                 'description' => "A boy dreams of having five jobs, all at once.",
                 'book_id' => 42
+            ],
+            [
+                'id' => 56,
+                'title' => "Horton and the Kwuggerbug",
+                'description' => "A tiny Kwuggerbug promises Horton half of the Beezlenuts if he carries him to the tree, then tries to keep them all for himself.",
+                'book_id' => 43
+            ],
+            [
+                'id' => 57,
+                'title' => "Marco Comes Late",
+                'description' => "Marco arrives late for school and tells his teacher, Miss Block, a wild excuse about a bird that laid an egg on his books.",
+                'book_id' => 43
+            ],
+            [
+                'id' => 58,
+                'title' => "How Officer Pat Saved the Whole Town",
+                'description' => "Officer Pat imagines how one small mishap could grow into a disaster for the whole town, and stops it before it starts.",
+                'book_id' => 43
+            ],
+            [
+                'id' => 59,
+                'title' => "The Hoobub and the Grinch",
+                'description' => "A Grinch talks a Hoobub into paying for a piece of green string, convincing him it is better than the sun.",
+                'book_id' => 43
             ]
         ];
     }

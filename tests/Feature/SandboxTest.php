@@ -69,7 +69,7 @@ class SandboxTest extends ApiTestCase
 
         $this->deleteJson('/api/v2/books/1')->assertForbidden();
         $this->getJson('/api/v2/sandbox')->assertForbidden();
-        $this->assertSame(42, Book::count());
+        $this->assertSame(43, Book::count());
     }
 
     public function test_invalid_and_expired_tokens_are_rejected(): void
@@ -105,7 +105,7 @@ class SandboxTest extends ApiTestCase
             ->assertJsonPath('data.title_sort', 'Sandbox Book');
 
         $this->getJson("/api/v2/books/{$created['id']}")->assertNotFound();
-        $this->assertSame(42, Book::count());
+        $this->assertSame(43, Book::count());
         $this->assertNull(Book::where('title', 'Renamed')->first());
     }
 
@@ -251,12 +251,12 @@ class SandboxTest extends ApiTestCase
 
     public function test_row_and_sandbox_limits(): void
     {
-        config(['sandbox.max_rows_per_table' => 42, 'sandbox.max_sandboxes' => 1]);
+        config(['sandbox.max_rows_per_table' => 43, 'sandbox.max_sandboxes' => 1]);
         $token = $this->createSandbox();
 
         $this->inSandbox($token, 'POST', 'books', ['title' => 'T', 'year_published' => 2000, 'description' => 'D'])
             ->assertForbidden()
-            ->assertJsonPath('message', fn (string $m) => str_contains($m, 'at most 42 books'));
+            ->assertJsonPath('message', fn (string $m) => str_contains($m, 'at most 43 books'));
 
         $this->postJson('/api/v2/sandbox')->assertStatus(503)->assertJsonPath('status', 503);
     }

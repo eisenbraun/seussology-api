@@ -135,8 +135,8 @@ The original v1 API is kept for existing clients, separate from v2. It has its o
 
 Seed data lives in `database/seeders`, one seeder per table.
 
-- **Books** are published editions only (42), numbered by publication year. A collection such as *The Sneetches and Other Stories* is one book.
-- **Stories** are the works inside the books (55). Most books contain one story; collections contain several.
-- **Characters** (119) are numbered in order of their first appearance in a published book, and listed once even when they appear in several stories (e.g. Horton, the Whos, the Cat in the Hat). `CharacterStorySeeder` links them to stories; `BookCharacterSeeder` derives the book links from those.
+- **Books** are published editions only (43), numbered by publication year. A collection such as *The Sneetches and Other Stories* is one book.
+- **Stories** are the works inside the books (59). Most books contain one story; collections contain several.
+- **Characters** (158) are numbered in order of their first appearance in a published book, and listed once even when they appear in several stories (e.g. Horton, the Whos, the Cat in the Hat). `CharacterStorySeeder` links them to stories; `BookCharacterSeeder` derives the book links from those.
 - **Quotes** link to both the story they come from and that story's book.
 - **Covers** for v2 live in `public/images/book-covers/v2/` (and `v2/large/`), named by the slug of the book title with apostrophes removed, e.g. `the-kings-stilts.jpg`. The numbered files in `book-covers/` are kept unchanged for v1.

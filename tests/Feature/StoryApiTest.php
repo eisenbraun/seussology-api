@@ -9,8 +9,8 @@ class StoryApiTest extends ApiTestCase
 {
     public function test_books_are_published_editions_and_hold_all_stories(): void
     {
-        $this->assertSame(42, Book::count());
-        $this->assertSame(55, Story::count());
+        $this->assertSame(43, Book::count());
+        $this->assertSame(59, Story::count());
 
         $this->assertSame(0, Story::doesntHave('book')->count());
         $this->assertSame(0, Book::doesntHave('stories')->count());
@@ -29,6 +29,13 @@ class StoryApiTest extends ApiTestCase
         $this->assertSame(42, $bippolo->id);
         $this->assertSame(7, $bippolo->stories()->count());
         $this->assertTrue($bippolo->stories()->where('title', 'The Bippolo Seed')->exists());
+
+        $kwuggerbug = Book::where('title', 'Horton and the Kwuggerbug and More Lost Stories')->sole();
+        $this->assertSame(43, $kwuggerbug->id);
+        $this->assertSame(
+            ['Horton and the Kwuggerbug', 'Marco Comes Late', 'How Officer Pat Saved the Whole Town', 'The Hoobub and the Grinch'],
+            $kwuggerbug->stories()->orderBy('id')->pluck('title')->all(),
+        );
     }
 
     public function test_index_lists_stories_with_book_summary(): void

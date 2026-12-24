@@ -32,6 +32,24 @@ class CharacterApiTest extends ApiTestCase
         $this->assertSame(0, Character::doesntHave('stories')->count());
     }
 
+    public function test_character_ids_are_sequential(): void
+    {
+        $this->assertSame(range(1, 158), Character::orderBy('id')->pluck('id')->all());
+    }
+
+    public function test_lost_stories_link_their_characters(): void
+    {
+        $names = fn (int $story): array => array_column($this->getOk("stories/{$story}/characters")->json('data'), 'name');
+
+        $this->assertSame(['Horton', 'The Kwuggerbug'], $names(56));
+        $this->assertSame(['Marco', 'Miss Block'], $names(57));
+        $this->assertSame(['Officer Pat'], $names(58));
+        $this->assertSame(['The Hoobub', 'A Grinch'], $names(59));
+
+        $books = array_column($this->getOk('characters/'.Character::where('name', 'The Kwuggerbug')->value('id').'/books')->json('data'), 'title');
+        $this->assertSame(['Horton and the Kwuggerbug and More Lost Stories'], $books);
+    }
+
     public function test_characters_are_numbered_in_publication_order(): void
     {
         $firstYears = Character::with('books')->orderBy('id')->get()
@@ -59,7 +77,7 @@ class CharacterApiTest extends ApiTestCase
         $stories = $this->getOk("characters/{$horton->id}/stories")
             ->assertJsonStructure(['data' => [['id', 'title', 'description', 'book' => ['id', 'title']]]])
             ->json('data');
-        $this->assertSame(['Horton Hatches the Egg', 'Horton Hears a Who!'], array_column($stories, 'title'));
+        $this->assertSame(['Horton Hatches the Egg', 'Horton Hears a Who!', 'Horton and the Kwuggerbug'], array_column($stories, 'title'));
 
         $whos = Character::where('name', 'The Whos')->firstOrFail();
         $this->assertSame([13, 17], $whos->stories->pluck('id')->all());

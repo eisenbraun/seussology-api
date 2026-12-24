@@ -55,7 +55,7 @@ class BookApiTest extends ApiTestCase
 
     public function test_books_are_numbered_sequentially(): void
     {
-        $this->assertSame(range(1, 42), Book::orderBy('id')->pluck('id')->all());
+        $this->assertSame(range(1, 43), Book::orderBy('id')->pluck('id')->all());
     }
 
     public function test_collections_with_covers_are_listed(): void
