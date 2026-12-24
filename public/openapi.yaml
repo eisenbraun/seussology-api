@@ -102,7 +102,7 @@ paths:
       parameters:
         - { name: title, in: query, schema: { type: string }, example: horton, description: Part of the title. }
         - { name: title_sort, in: query, schema: { type: string }, description: Part of the sort title. }
-        - { name: year_published, in: query, schema: { type: string }, example: '1957', description: Part of the year. }
+        - { name: year_published, in: query, schema: { type: string }, description: Part of the year. }
         - { name: description, in: query, schema: { type: string }, description: Part of the description. }
         - name: sort
           in: query
@@ -112,7 +112,41 @@ paths:
             enum: [id, -id, title, -title, title_sort, -title_sort, year_published, -year_published]
           example: -year_published
       responses:
-        '200': { $ref: '#/components/responses/BookList' }
+        '200':
+          description: A list of books.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookListResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": [
+                    {
+                      "id": 43,
+                      "title": "Horton and the Kwuggerbug and More Lost Stories",
+                      "title_sort": "Horton and the Kwuggerbug and More Lost Stories",
+                      "year_published": 2014,
+                      "description": "A collection of four stories first published in Redbook magazine in the 1950s: Horton and the Kwuggerbug, Marco Comes Late, How Officer Pat Saved the Whole Town and The Hoobub and the Grinch.",
+                      "book_cover": "https://seussology.info/images/book-covers/v2/horton-and-the-kwuggerbug-and-more-lost-stories.jpg"
+                    },
+                    {
+                      "id": 10,
+                      "title": "Horton Hears a Who!",
+                      "title_sort": "Horton Hears a Who!",
+                      "year_published": 1954,
+                      "description": "Horton the Elephant of the Jungle of Nool hears a small speck of dust talking to him. The speck of dust is actually a tiny planet, home to a city called Who-ville, inhabited by microscopic-sized inhabitants known as Whos and led by a character known as the Mayor.",
+                      "book_cover": "https://seussology.info/images/book-covers/v2/horton-hears-a-who.jpg"
+                    },
+                    {
+                      "id": 4,
+                      "title": "Horton Hatches the Egg",
+                      "title_sort": "Horton Hatches the Egg",
+                      "year_published": 1940,
+                      "description": "An elephant named Horton is convinced by an irresponsible bird named Mayzie to sit on her egg while she takes a short break, which proves to last for months.",
+                      "book_cover": "https://seussology.info/images/book-covers/v2/horton-hatches-the-egg.jpg"
+                    }
+                  ]
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
     post:
@@ -123,7 +157,23 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/BookInput' }
       responses:
-        '201': { $ref: '#/components/responses/Book' }
+        '201':
+          description: A book.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookResponse' }
+              example:
+                {
+                  "status": 201,
+                  "data": {
+                    "id": 44,
+                    "title": "The Cat in the Hat Comes Back Again",
+                    "title_sort": "Cat in the Hat Comes Back Again",
+                    "year_published": 2026,
+                    "description": "The Cat returns for one more visit.",
+                    "book_cover": null
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
@@ -136,7 +186,26 @@ paths:
       summary: Get a random book
       description: One random book that has a cover.
       responses:
-        '200': { $ref: '#/components/responses/Book' }
+        '200':
+          description: A book.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookResponse' }
+              examples:
+                response:
+                  summary: One possible response. Results are random.
+                  value:
+                    {
+                      "status": 200,
+                      "data": {
+                        "id": 20,
+                        "title": "The Sneetches and Other Stories",
+                        "title_sort": "Sneetches and Other Stories",
+                        "year_published": 1961,
+                        "description": "A collection of four stories: The Sneetches, The Zax, Too Many Daves and What Was I Scared Of?",
+                        "book_cover": "https://seussology.info/images/book-covers/v2/the-sneetches-and-other-stories.jpg"
+                      }
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -148,7 +217,23 @@ paths:
       operationId: getBook
       summary: Get a book
       responses:
-        '200': { $ref: '#/components/responses/Book' }
+        '200':
+          description: A book.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "title": "And to Think That I Saw It on Mulberry Street",
+                    "title_sort": "And to Think That I Saw It on Mulberry Street",
+                    "year_published": 1937,
+                    "description": "Marco watches the sights and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                    "book_cover": "https://seussology.info/images/book-covers/v2/and-to-think-that-i-saw-it-on-mulberry-street.jpg"
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
@@ -159,7 +244,23 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/BookInput' }
       responses:
-        '200': { $ref: '#/components/responses/Book' }
+        '200':
+          description: A book.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "title": "The Cat in the Hat Comes Back Again",
+                    "title_sort": "Cat in the Hat Comes Back Again",
+                    "year_published": 2026,
+                    "description": "The Cat returns for one more visit.",
+                    "book_cover": "https://seussology.info/images/book-covers/v2/and-to-think-that-i-saw-it-on-mulberry-street.jpg"
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -173,7 +274,23 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/BookPatch' }
       responses:
-        '200': { $ref: '#/components/responses/Book' }
+        '200':
+          description: A book.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "title": "A Better Title",
+                    "title_sort": "And to Think That I Saw It on Mulberry Street",
+                    "year_published": 1937,
+                    "description": "Marco watches the sights and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                    "book_cover": "https://seussology.info/images/book-covers/v2/and-to-think-that-i-saw-it-on-mulberry-street.jpg"
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -186,7 +303,19 @@ paths:
       description: Sandbox only. Also deletes the book's stories, quotes and character links.
       security: [{ sandboxToken: [] }]
       responses:
-        '200': { $ref: '#/components/responses/Deleted' }
+        '200':
+          description: The record was deleted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeletedResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "deleted": true
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -200,7 +329,22 @@ paths:
       operationId: listBookStories
       summary: List the stories in a book
       responses:
-        '200': { $ref: '#/components/responses/StoryList' }
+        '200':
+          description: A list of stories.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoryListResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": [
+                    {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street",
+                      "description": "Marco watches the sight and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk."
+                    }
+                  ]
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -212,7 +356,35 @@ paths:
       operationId: listBookCharacters
       summary: List the characters in a book
       responses:
-        '200': { $ref: '#/components/responses/CharacterList' }
+        '200':
+          description: A list of characters.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CharacterListResponse' }
+              examples:
+                response:
+                  summary: First 3 of 4 items
+                  value:
+                    {
+                      "status": 200,
+                      "data": [
+                        {
+                          "id": 1,
+                          "name": "Marco",
+                          "description": "Marco is known for his outlandish tales, whether it is an excuse for being late for school, what he saw on his way home, or the type of fish he could catch in McElligot's Pool."
+                        },
+                        {
+                          "id": 2,
+                          "name": "Marco's Father",
+                          "description": "Marco's Father finds his son's eyesight \"too keen,\" claiming he should see the world as it really is, and not what he dreams it to be."
+                        },
+                        {
+                          "id": 3,
+                          "name": "Sergeant Mulvaney",
+                          "description": "The lead policeman whom Marco imagines leading the elephant-drawn brass band with his squadron to avoid oncoming traffic from the perpendicular Bliss Street."
+                        }
+                      ]
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -225,7 +397,33 @@ paths:
       summary: List the quotes from a book
       description: Each quote includes the story it comes from.
       responses:
-        '200': { $ref: '#/components/responses/QuoteList' }
+        '200':
+          description: A list of quotes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteListResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": [
+                    {
+                      "id": 1,
+                      "text": "Stop telling such outlandish tales. Stop turning minnows into whales.",
+                      "story": {
+                        "id": 1,
+                        "title": "And to Think That I Saw It on Mulberry Street"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "text": "For I had a story that no one could beat! And to think that I saw it on Mulberry Street!",
+                      "story": {
+                        "id": 1,
+                        "title": "And to Think That I Saw It on Mulberry Street"
+                      }
+                    }
+                  ]
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -236,7 +434,47 @@ paths:
       summary: List stories
       description: Every story, with the book that contains it.
       responses:
-        '200': { $ref: '#/components/responses/StoryList' }
+        '200':
+          description: A list of stories.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoryListResponse' }
+              examples:
+                response:
+                  summary: First 3 of 59 stories
+                  value:
+                    {
+                      "status": 200,
+                      "data": [
+                        {
+                          "id": 1,
+                          "title": "And to Think That I Saw It on Mulberry Street",
+                          "description": "Marco watches the sight and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                          "book": {
+                            "id": 1,
+                            "title": "And to Think That I Saw It on Mulberry Street"
+                          }
+                        },
+                        {
+                          "id": 2,
+                          "title": "The 500 Hats of Bartholomew Cubbins",
+                          "description": "In the kingdom of Didd, King Derwin is riding through a street past Bartholomew Cubbins, a poor boy in the market. Bartholomew removes his hat, according to the laws, but another hat mysteriously appears; when he attempts to remove this one too, another one appears again, and this continues, even as he removes more and more hats, each growing in extravagance and beauty.",
+                          "book": {
+                            "id": 2,
+                            "title": "The 500 Hats of Bartholomew Cubbins"
+                          }
+                        },
+                        {
+                          "id": 3,
+                          "title": "The King's Stilts",
+                          "description": "The story of King Bertram of Binn, who dedicates himself to safeguarding his kingdom, which has a precarious existence. It is surrounded by water, which is held back from flooding the land by a ring of dike trees, which are in turn subject to attack from flocks of nizzards. To protect the kingdom, a legion of Patrol Cats is organized to keep the nizzards at bay, and King Bertram sees to their care personally.",
+                          "book": {
+                            "id": 3,
+                            "title": "The King's Stilts"
+                          }
+                        }
+                      ]
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
     post:
       tags: [Stories]
@@ -246,7 +484,24 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/StoryInput' }
       responses:
-        '201': { $ref: '#/components/responses/Story' }
+        '201':
+          description: A story.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoryResponse' }
+              example:
+                {
+                  "status": 201,
+                  "data": {
+                    "id": 60,
+                    "title": "The Zax Return",
+                    "description": "Two Zax meet again.",
+                    "book": {
+                      "id": 20,
+                      "title": "The Sneetches and Other Stories"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
@@ -260,7 +515,24 @@ paths:
       operationId: getStory
       summary: Get a story
       responses:
-        '200': { $ref: '#/components/responses/Story' }
+        '200':
+          description: A story.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoryResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "title": "And to Think That I Saw It on Mulberry Street",
+                    "description": "Marco watches the sight and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                    "book": {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
@@ -271,7 +543,24 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/StoryInput' }
       responses:
-        '200': { $ref: '#/components/responses/Story' }
+        '200':
+          description: A story.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoryResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "title": "The Zax Return",
+                    "description": "Two Zax meet again.",
+                    "book": {
+                      "id": 20,
+                      "title": "The Sneetches and Other Stories"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -285,7 +574,24 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/StoryPatch' }
       responses:
-        '200': { $ref: '#/components/responses/Story' }
+        '200':
+          description: A story.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoryResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "title": "A Better Title",
+                    "description": "Marco watches the sight and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                    "book": {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -298,7 +604,19 @@ paths:
       description: Sandbox only. Also deletes the story's quotes.
       security: [{ sandboxToken: [] }]
       responses:
-        '200': { $ref: '#/components/responses/Deleted' }
+        '200':
+          description: The record was deleted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeletedResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "deleted": true
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -313,7 +631,35 @@ paths:
       summary: List the characters in a story
       description: In order of their first appearance in a published book.
       responses:
-        '200': { $ref: '#/components/responses/CharacterList' }
+        '200':
+          description: A list of characters.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CharacterListResponse' }
+              examples:
+                response:
+                  summary: First 3 of 4 items
+                  value:
+                    {
+                      "status": 200,
+                      "data": [
+                        {
+                          "id": 1,
+                          "name": "Marco",
+                          "description": "Marco is known for his outlandish tales, whether it is an excuse for being late for school, what he saw on his way home, or the type of fish he could catch in McElligot's Pool."
+                        },
+                        {
+                          "id": 2,
+                          "name": "Marco's Father",
+                          "description": "Marco's Father finds his son's eyesight \"too keen,\" claiming he should see the world as it really is, and not what he dreams it to be."
+                        },
+                        {
+                          "id": 3,
+                          "name": "Sergeant Mulvaney",
+                          "description": "The lead policeman whom Marco imagines leading the elephant-drawn brass band with his squadron to avoid oncoming traffic from the perpendicular Bliss Street."
+                        }
+                      ]
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -325,7 +671,33 @@ paths:
       operationId: listStoryQuotes
       summary: List the quotes from a story
       responses:
-        '200': { $ref: '#/components/responses/QuoteList' }
+        '200':
+          description: A list of quotes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteListResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": [
+                    {
+                      "id": 1,
+                      "text": "Stop telling such outlandish tales. Stop turning minnows into whales.",
+                      "book": {
+                        "id": 1,
+                        "title": "And to Think That I Saw It on Mulberry Street"
+                      }
+                    },
+                    {
+                      "id": 2,
+                      "text": "For I had a story that no one could beat! And to think that I saw it on Mulberry Street!",
+                      "book": {
+                        "id": 1,
+                        "title": "And to Think That I Saw It on Mulberry Street"
+                      }
+                    }
+                  ]
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -335,7 +707,35 @@ paths:
       operationId: listCharacters
       summary: List characters
       responses:
-        '200': { $ref: '#/components/responses/CharacterList' }
+        '200':
+          description: A list of characters.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CharacterListResponse' }
+              examples:
+                response:
+                  summary: First 3 of 158 characters
+                  value:
+                    {
+                      "status": 200,
+                      "data": [
+                        {
+                          "id": 1,
+                          "name": "Marco",
+                          "description": "Marco is known for his outlandish tales, whether it is an excuse for being late for school, what he saw on his way home, or the type of fish he could catch in McElligot's Pool."
+                        },
+                        {
+                          "id": 2,
+                          "name": "Marco's Father",
+                          "description": "Marco's Father finds his son's eyesight \"too keen,\" claiming he should see the world as it really is, and not what he dreams it to be."
+                        },
+                        {
+                          "id": 3,
+                          "name": "Sergeant Mulvaney",
+                          "description": "The lead policeman whom Marco imagines leading the elephant-drawn brass band with his squadron to avoid oncoming traffic from the perpendicular Bliss Street."
+                        }
+                      ]
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
     post:
       tags: [Characters]
@@ -345,7 +745,20 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/CharacterInput' }
       responses:
-        '201': { $ref: '#/components/responses/Character' }
+        '201':
+          description: A character.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CharacterResponse' }
+              example:
+                {
+                  "status": 201,
+                  "data": {
+                    "id": 159,
+                    "name": "Sam-I-Am",
+                    "description": "Persistent about green eggs and ham."
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
@@ -359,7 +772,20 @@ paths:
       operationId: getCharacter
       summary: Get a character
       responses:
-        '200': { $ref: '#/components/responses/Character' }
+        '200':
+          description: A character.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CharacterResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "name": "Marco",
+                    "description": "Marco is known for his outlandish tales, whether it is an excuse for being late for school, what he saw on his way home, or the type of fish he could catch in McElligot's Pool."
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
@@ -370,7 +796,20 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/CharacterInput' }
       responses:
-        '200': { $ref: '#/components/responses/Character' }
+        '200':
+          description: A character.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CharacterResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "name": "Sam-I-Am",
+                    "description": "Persistent about green eggs and ham."
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -384,7 +823,20 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/CharacterPatch' }
       responses:
-        '200': { $ref: '#/components/responses/Character' }
+        '200':
+          description: A character.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CharacterResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "name": "Sam",
+                    "description": "Marco is known for his outlandish tales, whether it is an excuse for being late for school, what he saw on his way home, or the type of fish he could catch in McElligot's Pool."
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -397,7 +849,19 @@ paths:
       description: Sandbox only. Also removes the character's book links.
       security: [{ sandboxToken: [] }]
       responses:
-        '200': { $ref: '#/components/responses/Deleted' }
+        '200':
+          description: The record was deleted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeletedResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "deleted": true
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -411,7 +875,41 @@ paths:
       operationId: listCharacterBooks
       summary: List the books a character appears in
       responses:
-        '200': { $ref: '#/components/responses/BookList' }
+        '200':
+          description: A list of books.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookListResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": [
+                    {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street",
+                      "title_sort": "And to Think That I Saw It on Mulberry Street",
+                      "year_published": 1937,
+                      "description": "Marco watches the sights and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                      "book_cover": "https://seussology.info/images/book-covers/v2/and-to-think-that-i-saw-it-on-mulberry-street.jpg"
+                    },
+                    {
+                      "id": 5,
+                      "title": "McElligot's Pool",
+                      "title_sort": "McElligot's Pool",
+                      "year_published": 1947,
+                      "description": "A Caldecott Honor Book. A boy named Marco is ridiculed for fishing in a small, polluted pool, and tries to justify himself by imagining the fish he might catch.",
+                      "book_cover": "https://seussology.info/images/book-covers/v2/mcelligots-pool.jpg"
+                    },
+                    {
+                      "id": 43,
+                      "title": "Horton and the Kwuggerbug and More Lost Stories",
+                      "title_sort": "Horton and the Kwuggerbug and More Lost Stories",
+                      "year_published": 2014,
+                      "description": "A collection of four stories first published in Redbook magazine in the 1950s: Horton and the Kwuggerbug, Marco Comes Late, How Officer Pat Saved the Whole Town and The Hoobub and the Grinch.",
+                      "book_cover": "https://seussology.info/images/book-covers/v2/horton-and-the-kwuggerbug-and-more-lost-stories.jpg"
+                    }
+                  ]
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -424,7 +922,44 @@ paths:
       summary: List the stories a character appears in
       description: Each story includes its book.
       responses:
-        '200': { $ref: '#/components/responses/StoryList' }
+        '200':
+          description: A list of stories.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoryListResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": [
+                    {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street",
+                      "description": "Marco watches the sight and sounds of people and vehicles traveling along Mulberry Street and dreams up an elaborate story to tell to his father at the end of his walk.",
+                      "book": {
+                        "id": 1,
+                        "title": "And to Think That I Saw It on Mulberry Street"
+                      }
+                    },
+                    {
+                      "id": 5,
+                      "title": "McElligot's Pool",
+                      "description": "A Caldecott Honor Book. A boy named Marco is ridiculed for fishing in a small, polluted pool, and tries to justify himself by imagining the fish he might catch.",
+                      "book": {
+                        "id": 5,
+                        "title": "McElligot's Pool"
+                      }
+                    },
+                    {
+                      "id": 57,
+                      "title": "Marco Comes Late",
+                      "description": "Marco arrives late for school and tells his teacher, Miss Block, a wild excuse about a bird that laid an egg on his books.",
+                      "book": {
+                        "id": 43,
+                        "title": "Horton and the Kwuggerbug and More Lost Stories"
+                      }
+                    }
+                  ]
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
 
@@ -435,9 +970,58 @@ paths:
       summary: List quotes
       description: Every quote, with its book and story.
       parameters:
-        - { name: text, in: query, schema: { type: string }, example: thinks, description: Part of the quote text (case-insensitive). }
+        - { name: text, in: query, schema: { type: string }, example: think, description: Part of the quote text (case-insensitive). }
       responses:
-        '200': { $ref: '#/components/responses/QuoteList' }
+        '200':
+          description: A list of quotes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteListResponse' }
+              examples:
+                response:
+                  summary: First 3 of 9 matching quotes
+                  value:
+                    {
+                      "status": 200,
+                      "data": [
+                        {
+                          "id": 2,
+                          "text": "For I had a story that no one could beat! And to think that I saw it on Mulberry Street!",
+                          "book": {
+                            "id": 1,
+                            "title": "And to Think That I Saw It on Mulberry Street"
+                          },
+                          "story": {
+                            "id": 1,
+                            "title": "And to Think That I Saw It on Mulberry Street"
+                          }
+                        },
+                        {
+                          "id": 9,
+                          "text": "I think I could find some beasts of a much more un-usual kind",
+                          "book": {
+                            "id": 8,
+                            "title": "If I Ran the Zoo"
+                          },
+                          "story": {
+                            "id": 8,
+                            "title": "If I Ran the Zoo"
+                          }
+                        },
+                        {
+                          "id": 37,
+                          "text": "You might think such a thing wouldn't matter at all.",
+                          "book": {
+                            "id": 20,
+                            "title": "The Sneetches and Other Stories"
+                          },
+                          "story": {
+                            "id": 22,
+                            "title": "The Sneetches"
+                          }
+                        }
+                      ]
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
     post:
       tags: [Quotes]
@@ -447,7 +1031,27 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/QuoteInput' }
       responses:
-        '201': { $ref: '#/components/responses/Quote' }
+        '201':
+          description: A quote.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteResponse' }
+              example:
+                {
+                  "status": 201,
+                  "data": {
+                    "id": 112,
+                    "text": "A brand new rhyme.",
+                    "book": {
+                      "id": 20,
+                      "title": "The Sneetches and Other Stories"
+                    },
+                    "story": {
+                      "id": 23,
+                      "title": "The Zax"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
@@ -461,7 +1065,27 @@ paths:
       operationId: getQuote
       summary: Get a quote
       responses:
-        '200': { $ref: '#/components/responses/Quote' }
+        '200':
+          description: A quote.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "text": "Stop telling such outlandish tales. Stop turning minnows into whales.",
+                    "book": {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street"
+                    },
+                    "story": {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '404': { $ref: '#/components/responses/NotFound' }
     put:
@@ -472,7 +1096,27 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/QuoteInput' }
       responses:
-        '200': { $ref: '#/components/responses/Quote' }
+        '200':
+          description: A quote.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "text": "A brand new rhyme.",
+                    "book": {
+                      "id": 20,
+                      "title": "The Sneetches and Other Stories"
+                    },
+                    "story": {
+                      "id": 23,
+                      "title": "The Zax"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -486,7 +1130,27 @@ paths:
       security: [{ sandboxToken: [] }]
       requestBody: { $ref: '#/components/requestBodies/QuotePatch' }
       responses:
-        '200': { $ref: '#/components/responses/Quote' }
+        '200':
+          description: A quote.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "text": "A better rhyme.",
+                    "book": {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street"
+                    },
+                    "story": {
+                      "id": 1,
+                      "title": "And to Think That I Saw It on Mulberry Street"
+                    }
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -499,7 +1163,19 @@ paths:
       description: Sandbox only.
       security: [{ sandboxToken: [] }]
       responses:
-        '200': { $ref: '#/components/responses/Deleted' }
+        '200':
+          description: The record was deleted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DeletedResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "id": 1,
+                    "deleted": true
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -518,7 +1194,80 @@ paths:
           schema: { type: integer, minimum: 1, maximum: 50 }
           example: 5
       responses:
-        '200': { $ref: '#/components/responses/QuoteList' }
+        '200':
+          description: A list of quotes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteListResponse' }
+              examples:
+                response:
+                  summary: One possible response. Results are random.
+                  value:
+                    {
+                      "status": 200,
+                      "data": [
+                        {
+                          "id": 82,
+                          "text": "When the drops stop dropping then the storm starts stopping.",
+                          "book": {
+                            "id": 36,
+                            "title": "Oh Say Can You Say?"
+                          },
+                          "story": {
+                            "id": 43,
+                            "title": "Oh Say Can You Say?"
+                          }
+                        },
+                        {
+                          "id": 96,
+                          "text": "And YOU are the guy who'll decide where to go.",
+                          "book": {
+                            "id": 40,
+                            "title": "Oh, the Places You'll Go!"
+                          },
+                          "story": {
+                            "id": 47,
+                            "title": "Oh, the Places You'll Go!"
+                          }
+                        },
+                        {
+                          "id": 51,
+                          "text": "Now my troubles are going to have troubles with me!",
+                          "book": {
+                            "id": 25,
+                            "title": "I Had Trouble in Getting to Solla Sollew"
+                          },
+                          "story": {
+                            "id": 30,
+                            "title": "I Had Trouble in Getting to Solla Sollew"
+                          }
+                        },
+                        {
+                          "id": 59,
+                          "text": "I've got to think up bigger things",
+                          "book": {
+                            "id": 27,
+                            "title": "I Can Lick 30 Tigers Today! and Other Stories"
+                          },
+                          "story": {
+                            "id": 34,
+                            "title": "The Glunk That Got Thunk"
+                          }
+                        },
+                        {
+                          "id": 62,
+                          "text": "Grow a forest. Protect it from axes that hack.",
+                          "book": {
+                            "id": 29,
+                            "title": "The Lorax"
+                          },
+                          "story": {
+                            "id": 36,
+                            "title": "The Lorax"
+                          }
+                        }
+                      ]
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
 
@@ -539,6 +1288,23 @@ paths:
                 properties:
                   status: { type: integer, example: 200 }
                   data: { $ref: '#/components/schemas/QuizQuestion' }
+              examples:
+                response:
+                  summary: One possible response. Results are random.
+                  value:
+                    {
+                      "status": 200,
+                      "data": {
+                        "quote": "I guess that I sometimes get thinking-out-load.",
+                        "answers": [
+                          "The Bippolo Seed and Other Lost Stories",
+                          "On Beyond Zebra!",
+                          "Horton and the Kwuggerbug and More Lost Stories",
+                          "Horton Hatches the Egg"
+                        ],
+                        "answer": "The Bippolo Seed and Other Lost Stories"
+                      }
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
 
   /qotd:
@@ -548,7 +1314,30 @@ paths:
       summary: Get the quote of the day
       description: The same quote is returned all day.
       responses:
-        '200': { $ref: '#/components/responses/Quote' }
+        '200':
+          description: A quote.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuoteResponse' }
+              examples:
+                response:
+                  summary: One possible response. The quote changes daily.
+                  value:
+                    {
+                      "status": 200,
+                      "data": {
+                        "id": 70,
+                        "text": "I say, 'HOORAY for the shapes we're in!'",
+                        "book": {
+                          "id": 32,
+                          "title": "The Shape of Me and Other Stuff"
+                        },
+                        "story": {
+                          "id": 39,
+                          "title": "The Shape of Me and Other Stuff"
+                        }
+                      }
+                    }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
 
   /sandbox:
@@ -561,7 +1350,19 @@ paths:
         `X-Sandbox-Token` header to read and write that copy. Limited to 10 per hour per IP address.
       security: [{}]
       responses:
-        '201': { $ref: '#/components/responses/Sandbox' }
+        '201':
+          description: A sandbox and when it expires.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SandboxResponse' }
+              example:
+                {
+                  "status": 201,
+                  "data": {
+                    "token": "01KCDZ8R9Z6Q3J1W4N2B7E5XHM",
+                    "expires_at": "2026-12-25T12:00:00+00:00"
+                  }
+                }
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '503':
           description: The server holds the maximum number of sandboxes.
@@ -575,7 +1376,19 @@ paths:
       summary: Get the current sandbox
       security: [{ sandboxToken: [] }]
       responses:
-        '200': { $ref: '#/components/responses/Sandbox' }
+        '200':
+          description: A sandbox and when it expires.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SandboxResponse' }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "token": "01KCDZ8R9Z6Q3J1W4N2B7E5XHM",
+                    "expires_at": "2026-12-25T12:00:00+00:00"
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
     delete:
@@ -600,6 +1413,14 @@ paths:
                     properties:
                       token: { type: string }
                       deleted: { type: boolean, const: true }
+              example:
+                {
+                  "status": 200,
+                  "data": {
+                    "token": "01KCDZ8R9Z6Q3J1W4N2B7E5XHM",
+                    "deleted": true
+                  }
+                }
         '401': { $ref: '#/components/responses/InvalidSandboxToken' }
         '403': { $ref: '#/components/responses/SandboxRequired' }
 
@@ -624,29 +1445,29 @@ components:
       type: object
       required: [id, title, title_sort, year_published, description, book_cover]
       properties:
-        id: { type: integer, example: 16 }
-        title: { type: string, example: The Cat in the Hat }
-        title_sort: { type: string, example: Cat in the Hat, description: Title used for alphabetical sorting. }
-        year_published: { type: integer, example: 1957 }
+        id: { type: integer, example: 1 }
+        title: { type: string, example: And to Think That I Saw It on Mulberry Street }
+        title_sort: { type: string, example: And to Think That I Saw It on Mulberry Street, description: Title used for alphabetical sorting. }
+        year_published: { type: integer, example: 1937 }
         description: { type: string }
         book_cover:
           type: [string, 'null']
           format: uri
-          example: https://seussology.info/images/book-covers/v2/the-cat-in-the-hat.jpg
+          example: https://seussology.info/images/book-covers/v2/and-to-think-that-i-saw-it-on-mulberry-street.jpg
 
     BookSummary:
       type: object
       required: [id, title]
       properties:
-        id: { type: integer, example: 20 }
-        title: { type: string, example: The Sneetches and Other Stories }
+        id: { type: integer, example: 1 }
+        title: { type: string, example: And to Think That I Saw It on Mulberry Street }
 
     Story:
       type: object
       required: [id, title, description]
       properties:
-        id: { type: integer, example: 23 }
-        title: { type: string, example: The Zax }
+        id: { type: integer, example: 1 }
+        title: { type: string, example: And to Think That I Saw It on Mulberry Street }
         description: { type: string }
         book:
           $ref: '#/components/schemas/BookSummary'
@@ -656,8 +1477,8 @@ components:
       type: object
       required: [id, title]
       properties:
-        id: { type: integer, example: 23 }
-        title: { type: string, example: The Zax }
+        id: { type: integer, example: 1 }
+        title: { type: string, example: And to Think That I Saw It on Mulberry Street }
 
     Quote:
       type: object
@@ -703,7 +1524,7 @@ components:
       type: object
       required: [id, deleted]
       properties:
-        id: { type: integer, example: 20 }
+        id: { type: integer, example: 1 }
         deleted: { type: boolean, const: true }
 
     Error:
@@ -809,6 +1630,84 @@ components:
           items: { type: integer }
       example: { name: Sam }
 
+    BookResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data: { $ref: '#/components/schemas/Book' }
+
+    BookListResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Book' }
+
+    StoryResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data: { $ref: '#/components/schemas/Story' }
+
+    StoryListResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Story' }
+
+    CharacterResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data: { $ref: '#/components/schemas/Character' }
+
+    CharacterListResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Character' }
+
+    QuoteResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data: { $ref: '#/components/schemas/Quote' }
+
+    QuoteListResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Quote' }
+
+    SandboxResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 201 }
+        data: { $ref: '#/components/schemas/Sandbox' }
+
+    DeletedResponse:
+      type: object
+      required: [status, data]
+      properties:
+        status: { type: integer, example: 200 }
+        data: { $ref: '#/components/schemas/Deleted' }
+
   requestBodies:
     BookInput:
       required: true
@@ -852,114 +1751,6 @@ components:
           schema: { $ref: '#/components/schemas/CharacterPatch' }
 
   responses:
-    Book:
-      description: A book.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data: { $ref: '#/components/schemas/Book' }
-    BookList:
-      description: A list of books.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data:
-                type: array
-                items: { $ref: '#/components/schemas/Book' }
-    Story:
-      description: A story.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data: { $ref: '#/components/schemas/Story' }
-    StoryList:
-      description: A list of stories.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data:
-                type: array
-                items: { $ref: '#/components/schemas/Story' }
-    Character:
-      description: A character.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data: { $ref: '#/components/schemas/Character' }
-    CharacterList:
-      description: A list of characters.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data:
-                type: array
-                items: { $ref: '#/components/schemas/Character' }
-    Quote:
-      description: A quote.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data: { $ref: '#/components/schemas/Quote' }
-    QuoteList:
-      description: A list of quotes.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data:
-                type: array
-                items: { $ref: '#/components/schemas/Quote' }
-    Sandbox:
-      description: A sandbox and when it expires.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 201 }
-              data: { $ref: '#/components/schemas/Sandbox' }
-    Deleted:
-      description: The record was deleted.
-      content:
-        application/json:
-          schema:
-            type: object
-            required: [status, data]
-            properties:
-              status: { type: integer, example: 200 }
-              data: { $ref: '#/components/schemas/Deleted' }
     NotFound:
       description: No record has that id.
       content:

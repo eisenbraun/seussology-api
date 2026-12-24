@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Support\Sandbox;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
@@ -97,13 +98,105 @@ class OpenApiTest extends ApiTestCase
             '/books/1/characters', '/books/20/quotes', '/books/9999', '/books?sort=nope',
             '/stories', '/stories/23', '/stories/23/characters', '/stories/23/quotes', '/stories/9999',
             '/characters', '/characters/1', '/characters/1/books', '/characters/1/stories', '/characters/9999/stories', '/characters/9999',
-            '/quotes', '/quotes?text=thinks', '/quotes/1', '/quotes/random/3', '/quotes/random/99',
+            '/quotes', '/quotes?text=think', '/quotes/1', '/quotes/random/3', '/quotes/random/99',
             '/quotes/quiz', '/qotd',
         ];
 
         foreach ($requests as $uri) {
             $response = $this->getJson('/'.self::PREFIX.$uri);
             $this->assertMatchesSpec($response, 'GET', parse_url($uri, PHP_URL_PATH));
+        }
+    }
+
+    /**
+     * Every success example shown in the docs, as [path, method, status, value, truncated, operation].
+     *
+     * @return list<array{string, string, int, array<string, mixed>, bool, array<string, mixed>}>
+     */
+    private function responseExamples(): array
+    {
+        $spec = Yaml::parseFile(public_path(self::SPEC));
+        $examples = [];
+
+        foreach ($spec['paths'] as $path => $item) {
+            foreach (array_intersect(array_keys($item), ['get', 'post', 'put', 'patch', 'delete']) as $method) {
+                $operation = $item[$method] + ['pathParameters' => $item['parameters'] ?? []];
+
+                foreach ($operation['responses'] as $status => $response) {
+                    $content = $response['content']['application/json'] ?? null;
+                    if ($status >= 300 || $content === null) {
+                        continue;
+                    }
+
+                    if (isset($content['example'])) {
+                        $examples[] = [$path, $method, (int) $status, $content['example'], false, $operation];
+                    }
+                    foreach ($content['examples'] ?? [] as $example) {
+                        $examples[] = [$path, $method, (int) $status, $example['value'], true, $operation];
+                    }
+                }
+            }
+        }
+
+        return $examples;
+    }
+
+    /**
+     * The example request for an operation, built from its documented parameter examples.
+     *
+     * @param  array<string, mixed>  $operation
+     */
+    private function exampleUri(string $path, array $operation): string
+    {
+        $spec = Yaml::parseFile(public_path(self::SPEC));
+        $query = [];
+
+        foreach ([...$operation['pathParameters'], ...($operation['parameters'] ?? [])] as $parameter) {
+            if (isset($parameter['$ref'])) {
+                $parameter = $spec['components']['parameters'][basename($parameter['$ref'])];
+            }
+            if (! array_key_exists('example', $parameter)) {
+                continue;
+            }
+            if ($parameter['in'] === 'path') {
+                $path = str_replace('{'.$parameter['name'].'}', (string) $parameter['example'], $path);
+            } else {
+                $query[$parameter['name']] = $parameter['example'];
+            }
+        }
+
+        return '/'.self::PREFIX.$path.($query ? '?'.http_build_query($query) : '');
+    }
+
+    public function test_every_success_response_has_an_example_that_matches_the_spec(): void
+    {
+        $examples = $this->responseExamples();
+        $this->assertCount(count($this->specOperations()), collect($examples)->unique(fn (array $e) => $e[1].' '.$e[0]));
+
+        foreach ($examples as [$path, $method, $status, $value]) {
+            $this->assertTrue(
+                $this->validator()->validate(new JsonResponse($value, $status), $path, $method),
+                "The example for {$method} {$path} does not match the spec",
+            );
+        }
+    }
+
+    public function test_read_examples_are_the_real_responses_to_the_example_requests(): void
+    {
+        $random = ['randomBook', 'randomQuotes', 'quoteQuiz', 'quoteOfTheDay'];
+
+        foreach ($this->responseExamples() as [$path, $method, , $value, $truncated, $operation]) {
+            if ($method !== 'get' || in_array($operation['operationId'], $random, true) || $path === '/sandbox') {
+                continue;
+            }
+
+            $uri = $this->exampleUri($path, $operation);
+            $actual = $this->getJson($uri)->assertOk()->json();
+            if ($truncated) {
+                $actual['data'] = array_slice($actual['data'], 0, count($value['data']));
+            }
+
+            $this->assertSame($value, $actual, "The example for GET {$uri} is not its real response");
         }
     }
 
