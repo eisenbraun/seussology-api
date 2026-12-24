@@ -178,7 +178,7 @@ class BookSeeder extends Seeder
             [
                 'id' => 21,
                 'title' => "Dr. Seuss's Sleep Book",
-                'title_sort' => "Sleep Book",
+                'title_sort' => "Dr. Seuss's Sleep Book",
                 'year_published' => 1962,
                 'description' => "A small bug yawn spreads contagiously through various creatures, including the Foona Lagoona Baboona, the Collapsable Frink, the Chippendale Mupp, The Offt, and the Krandles.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/dr-seusss-sleep-book.jpg"
@@ -186,7 +186,7 @@ class BookSeeder extends Seeder
             [
                 'id' => 22,
                 'title' => "Dr. Seuss's ABC",
-                'title_sort' => "ABC",
+                'title_sort' => "Dr. Seuss's ABC",
                 'year_published' => 1963,
                 'description' => "An alphabet book which features many strange creatures from the Aunt Annie's Alligator to the Zizzer-Zazzer-Zuzz.",
                 'book_cover' => "https://seussology.info/images/book-covers/v2/dr-seusss-abc.jpg"
