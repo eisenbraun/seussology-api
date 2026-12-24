@@ -739,8 +739,8 @@ class CharacterSeeder extends Seeder
             ],
             [
                 'id' => 132,
-                'name' => "Getchen von Schwinn",
-                'description' => "\"Getchen von Schwinn has a blue-footed, true-footed, trick-fingered, slick-fingered, six-fingered, six-stringed, tin Schwinn mandolin\""
+                'name' => "Gretchen von Schwinn",
+                'description' => "\"Gretchen von Schwinn has a blue-footed, true-footed, trick-fingered, slick-fingered, six-fingered, six-stringed, tin Schwinn mandolin\""
             ],
 
 
