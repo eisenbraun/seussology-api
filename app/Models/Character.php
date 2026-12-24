@@ -2,16 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Character extends Model
 {
-    use HasFactory;
+    public $timestamps = false;
+
+    protected $fillable = ['name', 'description'];
 
     protected $hidden = ['pivot'];
-    
-    public function books () {
-        return $this->belongsToMany(Book::class);
+
+    public function books(): BelongsToMany
+    {
+        return $this->belongsToMany(Book::class)->orderBy('books.id');
+    }
+
+    public function stories(): BelongsToMany
+    {
+        return $this->belongsToMany(Story::class)->orderBy('stories.book_id')->orderBy('stories.id');
     }
 }

@@ -2,12 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Illuminate\Foundation\Bus\DispatchesJobs;
-use Illuminate\Foundation\Validation\ValidatesRequests;
-use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Http\JsonResponse;
 
-class Controller extends BaseController
+abstract class Controller
 {
-    use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+    /**
+     * Wrap a successful payload in the standard API envelope: { "status": 200, "data": ... }.
+     */
+    protected function respond(mixed $data, int $status = 200): JsonResponse
+    {
+        return response()->json([
+            'status' => $status,
+            'data' => $data,
+        ], $status);
+    }
+
+    /**
+     * Standard response for a successful DELETE.
+     */
+    protected function deleted(int $id): JsonResponse
+    {
+        return $this->respond(['id' => $id, 'deleted' => true]);
+    }
 }

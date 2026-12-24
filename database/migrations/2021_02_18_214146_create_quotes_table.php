@@ -3,33 +3,21 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\DB;
 
-class CreateQuotesTable extends Migration
+return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
-    public function up()
+    public function up(): void
     {
         Schema::create('quotes', function (Blueprint $table) {
             $table->id();
             $table->text('text');
-            $table->foreignId('book_id');
-
-            $table->foreign('book_id')->references('id')->on('books');
+            $table->foreignId('book_id')->constrained();
+            $table->foreignId('story_id')->constrained();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('quotes');
     }
-}
+};
