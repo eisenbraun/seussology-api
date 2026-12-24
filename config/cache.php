@@ -1,5 +1,12 @@
 <?php
 
+use App\Models\Book;
+use App\Models\Character;
+use App\Models\Quote;
+use App\Models\Story;
+use App\Models\V1;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Support\Str;
 
 return [
@@ -130,8 +137,34 @@ return [
     | storage. By default, no PHP classes will be unserialized from your
     | cache to prevent gadget chain attacks if your APP_KEY is leaked.
     |
+    | App\Support\ApiCache stores Eloquent models and collections, so only
+    | those classes are allowed. Add any new class the API caches here, or it
+    | comes back from the cache as __PHP_Incomplete_Class.
+    |
     */
 
-    'serializable_classes' => false,
+    'serializable_classes' => [
+        Book::class,
+        Character::class,
+        Quote::class,
+        Story::class,
+        V1\Book::class,
+        V1\Character::class,
+        V1\Quote::class,
+        EloquentCollection::class,
+        Pivot::class,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | API Response Caching
+    |--------------------------------------------------------------------------
+    |
+    | Whether App\Support\ApiCache caches API reads. Leave API_CACHE unset to
+    | cache everywhere except APP_ENV=local; set it to true or false to override.
+    |
+    */
+
+    'api' => env('API_CACHE'),
 
 ];

@@ -7,9 +7,10 @@ use DateTimeInterface;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Cache wrapper for API reads. Caching is skipped entirely when the
- * application runs in the local environment so data edits show up immediately,
- * and while an API sandbox is active so sandbox data never reaches shared keys.
+ * Cache wrapper for API reads. Caching is skipped by default when the
+ * application runs in the local environment so data edits show up immediately
+ * (set API_CACHE=true to turn it on), and always while an API sandbox is active
+ * so sandbox data never reaches shared keys.
  */
 class ApiCache
 {
@@ -33,6 +34,9 @@ class ApiCache
 
     public static function enabled(): bool
     {
-        return ! app()->isLocal() && ! app(Sandbox::class)->active();
+        $setting = config('cache.api');
+        $on = $setting === null ? ! app()->isLocal() : filter_var($setting, FILTER_VALIDATE_BOOL);
+
+        return $on && ! app(Sandbox::class)->active();
     }
 }

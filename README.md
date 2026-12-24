@@ -26,7 +26,11 @@ php artisan test
 
 ### Caching
 
-API reads are cached by `App\Support\ApiCache`. Caching is **skipped when `APP_ENV=local`**, so data changes show up immediately during development. In other environments, results are cached forever (the quote of the day until midnight). After changing data or deploying, run:
+API reads are cached by `App\Support\ApiCache`. Caching is **skipped when `APP_ENV=local`**, so data changes show up immediately during development; set `API_CACHE=true` in `.env` to test caching locally (or `API_CACHE=false` to turn it off elsewhere). In other environments, results are cached forever (the quote of the day until midnight). Sandbox requests never use the cache.
+
+The cache stores Eloquent models and collections. For safety, `config/cache.php` only allows the classes listed in `serializable_classes` to be restored from the cache: if the API starts caching a new class (a new model, for example), add it there, or it comes back broken on the second request. `ApiCacheTest` checks every read endpoint from the cache.
+
+After changing data or deploying, run:
 
 ```sh
 php artisan cache:clear
