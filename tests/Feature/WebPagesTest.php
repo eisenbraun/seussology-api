@@ -39,6 +39,21 @@ class WebPagesTest extends TestCase
         $this->get('/')->assertSee('href="'.url('/v1').'"', false);
     }
 
+    /**
+     * The frontend is built locally and committed, because production cannot run npm.
+     */
+    public function test_the_prebuilt_frontend_is_committed(): void
+    {
+        $manifest = public_path('build/manifest.json');
+        $this->assertFileExists($manifest, 'Run `npm run build` and commit public/build.');
+
+        $entries = json_decode(file_get_contents($manifest), true);
+        foreach (['resources/css/app.css', 'resources/js/app.js', 'resources/js/docs.js'] as $entry) {
+            $this->assertArrayHasKey($entry, $entries, "public/build is out of date: {$entry} is missing. Run `npm run build`.");
+            $this->assertFileExists(public_path('build/'.$entries[$entry]['file']));
+        }
+    }
+
     public function test_non_numeric_ids_are_not_found(): void
     {
         $this->get('/books/abc')->assertNotFound();

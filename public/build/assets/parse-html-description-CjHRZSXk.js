@@ -1,0 +1,1 @@
+import{ar as e,or as t}from"./docs-BxjBogBK.js";var n=n=>{let r=e(n,{removeTags:[`img`,`picture`]});return t(r)};export{n as parseHtmlDescription};
