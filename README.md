@@ -6,7 +6,7 @@ Version 2.0 runs on Laravel 13 and serves every endpoint under `/api/v2`. [Versi
 
 ## Setup
 
-Requires PHP 8.3+ (with `pdo_sqlite` for the sandbox), Composer and MySQL. Node 20+ is only needed to change the frontend: the built CSS and JavaScript are committed in `public/build`.
+Requires PHP 8.4.1+ (with `pdo_sqlite` for the sandbox), Composer and MySQL. Node 20+ is only needed to change the frontend: the built CSS and JavaScript are committed in `public/build`.
 
 ```sh
 composer install
